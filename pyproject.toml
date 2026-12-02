@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openpriorart"
+dynamic = ["version"]
+description = "Open, reproducible patent prior-art search and benchmark built on EPO data"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Muhammad Haris" }]
+keywords = ["patents", "prior art", "information retrieval", "EPO", "search"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Text Processing :: Indexing",
+]
+dependencies = ["lxml>=5.0"]
+
+[project.optional-dependencies]
+search = ["bm25s>=0.2", "sentence-transformers>=3.0", "numpy>=2.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+openpriorart = "openpriorart.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/HarisFateh/openpriorart"
+Issues = "https://github.com/HarisFateh/openpriorart/issues"
+
+[tool.hatch.version]
+path = "src/openpriorart/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openpriorart"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
