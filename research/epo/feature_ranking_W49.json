@@ -1,0 +1,218 @@
+{
+  "experiment": "EXP-009",
+  "source": "2026-W49",
+  "publications_scored": 4661,
+  "passages_scored_per_feature": 64471,
+  "alpha": 0.5,
+  "cases": [
+    {
+      "job": 3681527,
+      "elapsed_seconds": 4.679415970109403,
+      "features": [
+        "Autonomous vehicle controller",
+        "Prediction of surrounding vehicle trajectories",
+        "Vehicle-to-vehicle wireless communication",
+        "Vehicle acceleration adjustment",
+        "Collision prevention at road intersections"
+      ],
+      "results": [
+        {
+          "publication_id": "EP4847885A2",
+          "ranking_score": 0.9186846971511841,
+          "mean_similarity": 0.9239997386932373,
+          "minimum_similarity": 0.9133696556091309,
+          "evidence": [
+            {
+              "feature": "Autonomous vehicle controller",
+              "claim_number": 13,
+              "cosine": 0.9234838485717773
+            },
+            {
+              "feature": "Prediction of surrounding vehicle trajectories",
+              "claim_number": 8,
+              "cosine": 0.9157865047454834
+            },
+            {
+              "feature": "Vehicle-to-vehicle wireless communication",
+              "claim_number": 12,
+              "cosine": 0.9357194900512695
+            },
+            {
+              "feature": "Vehicle acceleration adjustment",
+              "claim_number": 12,
+              "cosine": 0.9133696556091309
+            },
+            {
+              "feature": "Collision prevention at road intersections",
+              "claim_number": 7,
+              "cosine": 0.9316391944885254
+            }
+          ]
+        },
+        {
+          "publication_id": "EP4848476A1",
+          "ranking_score": 0.9150691390037536,
+          "mean_similarity": 0.9228306531906127,
+          "minimum_similarity": 0.9073076248168945,
+          "evidence": [
+            {
+              "feature": "Autonomous vehicle controller",
+              "claim_number": 2,
+              "cosine": 0.9383375644683838
+            },
+            {
+              "feature": "Prediction of surrounding vehicle trajectories",
+              "claim_number": 3,
+              "cosine": 0.9154641032218933
+            },
+            {
+              "feature": "Vehicle-to-vehicle wireless communication",
+              "claim_number": 12,
+              "cosine": 0.9323119521141052
+            },
+            {
+              "feature": "Vehicle acceleration adjustment",
+              "claim_number": 2,
+              "cosine": 0.9073076248168945
+            },
+            {
+              "feature": "Collision prevention at road intersections",
+              "claim_number": 4,
+              "cosine": 0.9207320213317871
+            }
+          ]
+        },
+        {
+          "publication_id": "EP4709625B1",
+          "ranking_score": 0.9132362186908722,
+          "mean_similarity": 0.9194295763969421,
+          "minimum_similarity": 0.9070428609848022,
+          "evidence": [
+            {
+              "feature": "Autonomous vehicle controller",
+              "claim_number": 9,
+              "cosine": 0.9240930676460266
+            },
+            {
+              "feature": "Prediction of surrounding vehicle trajectories",
+              "claim_number": 9,
+              "cosine": 0.9299583435058594
+            },
+            {
+              "feature": "Vehicle-to-vehicle wireless communication",
+              "claim_number": 12,
+              "cosine": 0.9250137805938721
+            },
+            {
+              "feature": "Vehicle acceleration adjustment",
+              "claim_number": 3,
+              "cosine": 0.9070428609848022
+            },
+            {
+              "feature": "Collision prevention at road intersections",
+              "claim_number": 9,
+              "cosine": 0.9110398292541504
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 3681735,
+      "elapsed_seconds": 3.55172511190176,
+      "features": [
+        "Solid state lithium battery",
+        "Inorganic ceramic electrolyte",
+        "Lithium ion conductivity",
+        "Suppression of lithium dendrite growth"
+      ],
+      "results": [
+        {
+          "publication_id": "EP4366022B1",
+          "ranking_score": 0.9162011742591858,
+          "mean_similarity": 0.9186880588531494,
+          "minimum_similarity": 0.9137142896652222,
+          "evidence": [
+            {
+              "feature": "Solid state lithium battery",
+              "claim_number": 5,
+              "cosine": 0.9195330739021301
+            },
+            {
+              "feature": "Inorganic ceramic electrolyte",
+              "claim_number": 7,
+              "cosine": 0.9137142896652222
+            },
+            {
+              "feature": "Lithium ion conductivity",
+              "claim_number": 7,
+              "cosine": 0.9230822920799255
+            },
+            {
+              "feature": "Suppression of lithium dendrite growth",
+              "claim_number": 9,
+              "cosine": 0.9184225797653198
+            }
+          ]
+        },
+        {
+          "publication_id": "EP4848367A1",
+          "ranking_score": 0.9159525856375694,
+          "mean_similarity": 0.9204602688550949,
+          "minimum_similarity": 0.911444902420044,
+          "evidence": [
+            {
+              "feature": "Solid state lithium battery",
+              "claim_number": 14,
+              "cosine": 0.9158921837806702
+            },
+            {
+              "feature": "Inorganic ceramic electrolyte",
+              "claim_number": 14,
+              "cosine": 0.9147040843963623
+            },
+            {
+              "feature": "Lithium ion conductivity",
+              "claim_number": 9,
+              "cosine": 0.911444902420044
+            },
+            {
+              "feature": "Suppression of lithium dendrite growth",
+              "claim_number": 7,
+              "cosine": 0.9397999048233032
+            }
+          ]
+        },
+        {
+          "publication_id": "EP4848391A1",
+          "ranking_score": 0.9155170321464539,
+          "mean_similarity": 0.9205182790756226,
+          "minimum_similarity": 0.9105157852172852,
+          "evidence": [
+            {
+              "feature": "Solid state lithium battery",
+              "claim_number": 12,
+              "cosine": 0.9290698170661926
+            },
+            {
+              "feature": "Inorganic ceramic electrolyte",
+              "claim_number": 13,
+              "cosine": 0.9105157852172852
+            },
+            {
+              "feature": "Lithium ion conductivity",
+              "claim_number": 9,
+              "cosine": 0.9129486680030823
+            },
+            {
+              "feature": "Suppression of lithium dendrite growth",
+              "claim_number": 9,
+              "cosine": 0.9295388460159302
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": "Qualitative smoke test. High similarities incorrectly align speed sensing with V2V and acceleration adjustment, polymer/liquid electrolytes with ceramic electrolyte, and chemical composition with dendrite suppression. No calibrated disclosure decisions. Dependent claims not resolved. Raw passages omitted."
+}

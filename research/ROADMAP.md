@@ -16,4 +16,4 @@
 4. Research: passage retrieval on benchmark, patent-specific supervised ranking with temporal/family separation, multilingual evaluation, graph retrieval. Keep a held-out evaluation independent of tuning.
 5. Product: private research UI and evidence comparison; commercial hosting must use resources permitted for that purpose.
 
-The claim passage index builder and first passage search ran successfully on Roihu; relevance evaluation remains pending. Automated week 49 ingestion and restart skip verified. Explicit multi-feature similarity baseline implemented, not yet tested. They do not prove claim-level relevance or novelty. No private data or credentials are committed.
+The claim passage index builder and first passage search ran successfully on Roihu; relevance evaluation remains pending. Automated week 49 ingestion and restart skip verified. Explicit multi-feature similarity baseline executed on two queries; qualitative false evidence matches demonstrate need for independent evidence verification. They do not prove claim-level relevance or novelty. No private data or credentials are committed.
