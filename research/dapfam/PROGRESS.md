@@ -1,6 +1,6 @@
 # OpenPriorArt research progress
 
-**Measured results — 2 December 2026**
+**Measured results — 2–3 December 2026**
 
 45,336 patent families · 1,247 queries · 93,166 embeddings · seven retrieval configurations.
 
@@ -22,6 +22,16 @@ PaECTER leads; equal-weight fusion did not improve nDCG@100. The candidate union
 
 ![Candidate coverage](figures/coverage.svg)
 
+## Deep candidate retrieval (EXP-005)
+
+36 configurations, Slurm job 3667492. At depth 1,000 per source, union coverage is 75.17%, hit rate 99.28%, IN coverage 84.59%, OUT coverage 48.67%; mean pool size 2,302.12. This is unordered candidate coverage, not final top-100 recall.
+
+![Candidate depth curves](figures/depth.svg)
+
+![Domain coverage](figures/domain-depth.svg)
+
+PaECTER at depth 500 covers 61.92% with 500 candidates versus 55.46% for the three-source union at depth 200 (467 candidates). Equal-depth allocation is not necessarily efficient. [All 36 aggregate measurements](candidate_depth_results.csv) (rounded to six decimal places from the terminal report).
+
 ## Computational performance
 
 ![Encoding throughput](figures/throughput.svg)
@@ -40,7 +50,8 @@ All eight translations returned the intended synthetic document at rank one. Thi
 - [x] DAPFAM acquisition, audit and two complete dense indexes
 - [x] BM25 and equal-weight fusion evaluation
 - [x] Candidate union coverage measured
-- [ ] Deeper candidate retrieval and cross-encoder reranking
+- [x] Deeper candidate retrieval
+- [ ] Cross-encoder reranking
 - [ ] Independent held-out evaluation
 - [ ] Claim and passage retrieval
 - [ ] Temporal examiner-citation benchmark
