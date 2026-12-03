@@ -43,3 +43,5 @@ Roihu resource snapshot: 21G/250G scratch, reported remaining CPU 59,998 BU, GPU
 Parallel experiments prepared: DAPFAM PaECTER BF16 combined-view encoding with FP32 retrieval comparison, and LUMI two-device synthetic DDP training. Both require execution validation; no patent data transfer to LUMI.
 
 LUMI DDP job 24247341 launched two ranks but failed with unused parameters 69/70, consistent with unused BERT pooler. Pooler disabled; synthetic loss and full parameter synchronization checks strengthened. Retest pending.
+
+PaECTER combined-view BF16 encoding completed on Roihu, job 3692887: 45,336 corpus and 1,247 query embeddings, 570.43 corpus documents/s, 1.503 GiB peak allocated GPU memory. [Encoding results](dapfam/precision_encoding_result.json). Retrieval comparison pending; batch size and precision changed jointly.

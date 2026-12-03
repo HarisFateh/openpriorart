@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03",
+  "job": 3692887,
+  "model": "mpi-inno-comp/paecter",
+  "revision": "8fee86cd06a47589b0e57428c48d03261fdcc0cc",
+  "pooling": "mean",
+  "batch_size": 64,
+  "max_length": 512,
+  "pilot": false,
+  "precision": "bfloat16",
+  "text_view": "title_abstract_claims",
+  "torch_version": "2.13.0+cu130",
+  "corpus": {
+    "documents": 45336,
+    "dimensions": 1024,
+    "seconds": 79.47712393803522,
+    "documents_per_second": 570.428291231908
+  },
+  "queries": {
+    "documents": 1247,
+    "dimensions": 1024,
+    "seconds": 2.5176966791041195,
+    "documents_per_second": 495.2939765737484
+  },
+  "peak_gpu_memory_gib": 1.5028095245361328,
+  "reference": {
+    "precision": "float32",
+    "batch_size": 32,
+    "corpus_seconds": 423.4966855230741,
+    "queries_seconds": 11.73331972793676
+  },
+  "notes": "Encoding completed; retrieval evaluation pending. Precision and batch size changed jointly; no causal isolation. Stored vectors remain float32."
+}
