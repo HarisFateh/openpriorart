@@ -57,3 +57,5 @@ LUMI pretrained PaECTER precision test passed, job 24247465: FP32 86.13 sequence
 Product strategy formalized: Search, Intelligence and Protection are core product pillars; Vision is a dedicated cross-cutting research module. Shared graph, agents, evidence and data infrastructure support all pillars. [Product strategy and comparative evaluation gates](PRODUCT_STRATEGY.md). Implementation pending; superiority requires matched independent evaluation.
 
 First automated new partition 001_B completed and backed up (1,509,622 records; 108 repeated identifiers; 984.99 s normalization). Total completed 3,780,088 source records. 001_C in progress, batch not yet complete. [Report](epo/docdb_batch_001_B.json). English abstract index builder and bounded EP drawing inventory prepared; execution pending.
+
+DOCDB 001_C completed and backed up; 001_D normalized but zero-citation count caused validator KeyError. Corrected zero-count handling and existing-output validation before backup, added repair-only mode. 770,249 English abstract vectors built; EP image candidate inventory completed. Query script prepared. [Results](epo/docdb_batch_progress_3692817.json). Retest pending.

@@ -1,0 +1,40 @@
+{
+  "jobs": {
+    "index": 3693585,
+    "vision": 3693588,
+    "acquisition": 3692817
+  },
+  "index": {
+    "vectors": 770249,
+    "distinct_record_ids": 770111,
+    "dimensions": 1024,
+    "seconds": 685.725861906074,
+    "peak_gpu_memory_gib": 1.5028095245361328,
+    "parts": {
+      "001_A": 65156,
+      "001_B": 658170,
+      "026_C": 24319,
+      "031_E": 22604
+    }
+  },
+  "vision": {
+    "nested_zip_count": 6697,
+    "sampled": 20,
+    "candidate_counts": {
+      ".pdf": 5,
+      ".tif": 141,
+      ".png": 1
+    }
+  },
+  "acquisition": {
+    "completed_and_backed_up": {
+      "001_C": 1825675
+    },
+    "normalized_pending_validation": {
+      "001_D": 802269
+    },
+    "error": "KeyError: citations; zero-row table omitted by Counter serialization",
+    "total_normalized": 6408032,
+    "total_backed_up": 5605763
+  }
+}

@@ -44,7 +44,7 @@ def main():
     temp.mkdir(parents=True,exist_ok=False)
     buffers = {k:[] for k in SCHEMAS}
     writers = {}
-    counts = Counter()
+    counts = Counter({k: 0 for k in SCHEMAS})
     kinds = Counter()
     langs = Counter()
     seen = set()

@@ -25,11 +25,55 @@ def checksum(path):
     return digest.hexdigest()
 
 
+def validate(dest, archive, expected):
+    import pyarrow.parquet as pq
+    m = json.loads((dest / "manifest.json").read_text())
+    if m["schema_version"] != 2 or m["source"] != archive.name or m["expected"] != expected:
+        raise ValueError("Manifest identity mismatch")
+    with archive.open("rb") as fh:
+        if hashlib.file_digest(fh, "sha256").hexdigest() != m["sha256"]:
+            raise ValueError("Archive SHA256 mismatch")
+    for table in ("publications", "texts", "citations"):
+        path = dest / f"{table}.parquet"
+        if path.stat().st_size != m["file_bytes"][path.name]:
+            raise ValueError(f"File size mismatch: {path}")
+    ids = pq.read_table(dest / "publications.parquet", columns=["record_id"])
+    keys = set(ids["record_id"].to_pylist())
+    if len(ids) != expected or len(keys) != expected or None in keys:
+        raise ValueError("Invalid publication identity counts")
+    for table in ("texts", "citations"):
+        count = 0
+        for batch in pq.ParquetFile(dest / f"{table}.parquet").iter_batches(
+            batch_size=100000, columns=["record_id"]
+        ):
+            values = batch.column(0).to_pylist()
+            if any(v not in keys for v in values):
+                raise ValueError(f"Orphan row in {table}")
+            count += len(values)
+        if count != m["counts"].get(table, 0):
+            raise ValueError(f"Row count mismatch: {table}")
+    del ids, keys
+
+    print(f"Validated {dest.name}: {expected} records", flush=True)
+
+
+def source_expected(archive, part):
+    with zipfile.ZipFile(archive) as z:
+        header = z.read(f"Root/DOC/statistics_202634_{part}.csv").decode("utf-8-sig").splitlines()[0].split(",")
+    if header[:3] != ["DOCA095", "202634", "DOCDB-202634"]:
+        raise ValueError("Unexpected source statistics header")
+    expected = int(header[3])
+    if expected <= 0:
+        raise ValueError("Invalid expected count")
+    return expected
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--bucket", required=True)
     p.add_argument("--limit", type=int, default=3)
+    p.add_argument("--repair-only", action="store_true", help="Validate and back up existing outputs only")
     args = p.parse_args()
     if not 1 <= args.limit <= 5:
         p.error("Limit must be 1–5 new partitions per batch")
@@ -62,9 +106,14 @@ def main():
             m = json.loads((dest / "manifest.json").read_text())
             if m["schema_version"] != 2 or m["source"] != archive.name:
                 raise ValueError(f"Unexpected existing output: {dest}")
-            # Existing partitions are not assumed backed up.
+            if checksum(archive) != r["publisher_checksum"]:
+                raise ValueError(f"Publisher checksum mismatch: {archive}")
+            validate(dest, archive, source_expected(archive, part))
+            # Existing partitions must pass validation before backup.
             run("rclone", "copy", str(dest), remote)
             run("rclone", "check", str(dest), remote, "--one-way", "--download")
+            continue
+        if args.repair_only:
             continue
         if done >= args.limit:
             break
@@ -95,24 +144,7 @@ def main():
                 raise ValueError("Invalid expected count")
         run(sys.executable, str(Path(__file__).with_name("normalize_docdb.py")),
             str(archive), "--out", str(dest), "--expected", str(expected))
-        import pyarrow.parquet as pq
-        m = json.loads((dest / "manifest.json").read_text())
-        ids = pq.read_table(dest / "publications.parquet", columns=["record_id"])
-        keys = set(ids["record_id"].to_pylist())
-        if len(ids) != expected or len(keys) != expected or None in keys:
-            raise ValueError("Invalid publication identity counts")
-        for table in ("texts", "citations"):
-            count = 0
-            for batch in pq.ParquetFile(dest / f"{table}.parquet").iter_batches(
-                batch_size=100000, columns=["record_id"]
-            ):
-                values = batch.column(0).to_pylist()
-                if any(v not in keys for v in values):
-                    raise ValueError(f"Orphan row in {table}")
-                count += len(values)
-            if count != m["counts"][table]:
-                raise ValueError(f"Row count mismatch: {table}")
-        del ids, keys
+        validate(dest, archive, expected)
         run("rclone", "copy", str(dest), remote)
         run("rclone", "check", str(dest), remote, "--one-way", "--download")
         done += 1
