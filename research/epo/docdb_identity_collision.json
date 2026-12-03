@@ -1,0 +1,26 @@
+{
+  "job": 3691303,
+  "publication_id": "AT13317U8",
+  "family_id": "47756616",
+  "source_member": "DOCDB-202634-001-AT-0024.xml",
+  "records": [
+    {
+      "position": 227431,
+      "doc_id": "414159852",
+      "publication_date": "20131215",
+      "citations": 3
+    },
+    {
+      "position": 227432,
+      "doc_id": "414321975",
+      "publication_date": "20140115",
+      "citations": 0
+    }
+  ],
+  "backup_026_C": {
+    "files_verified": 4,
+    "differences": 0,
+    "transferred_mib": 20.241
+  },
+  "decision": "Preserve source occurrences using archive SHA-256, nested member, XML member and ordinal. No canonical deduplication or update semantics inferred."
+}

@@ -1,7 +1,9 @@
 """Streaming DOCDB 2.5.9 backfile reader, initially validated against US sample structure."""
 from __future__ import annotations
 
+import hashlib
 import io
+import json
 import zipfile
 
 from lxml import etree
@@ -98,6 +100,13 @@ def parse_document(node):
     }
 
 
+def source_record_id(archive_sha256, outer_member, xml_member, ordinal):
+    """Identify a source occurrence, not a deduplicated publication."""
+    key = json.dumps([archive_sha256, outer_member, xml_member, ordinal],
+                     ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()
+
+
 def iter_records(path):
     """Yield records from nested ZIPs; reject malformed XML rather than recover silently."""
     with zipfile.ZipFile(path) as outer:
@@ -127,6 +136,8 @@ def iter_records(path):
                                 rec = parse_document(elem)
                                 rec["source_member"] = name
                                 count += 1
+                                rec["source_outer_member"] = member
+                                rec["record_ordinal"] = count
                                 yield rec
                                 elem.clear()
                                 while elem.getprevious() is not None:

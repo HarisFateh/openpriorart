@@ -14,19 +14,20 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from openpriorart.docdb import iter_records
+from openpriorart.docdb import iter_records, source_record_id
 
 S = pa.string()
 SCHEMAS = {
     "publications": pa.schema([(k,S) for k in (
-        "publication_id","country","doc_number","kind","doc_id","family_id",
+        "record_id","publication_id","country","doc_number","kind","doc_id","family_id",
         "publication_date","last_exchange","representative","language","source_member",
         "attributes_json","references_json","priorities_json","ipc_json",
-        "classifications_json","public_availability_json")]),
+        "classifications_json","public_availability_json","source_outer_member")] +
+        [("record_ordinal", pa.int64())]),
     "texts": pa.schema([(k,S) for k in (
-        "publication_id","language","type","format","source","text")]),
+        "record_id","publication_id","language","type","format","source","text")]),
     "citations": pa.schema([(k,S) for k in (
-        "publication_id","type","sequence","phase","category","dnum",
+        "record_id","publication_id","type","sequence","phase","category","dnum",
         "country","doc-number","kind","date")]),
 }
 
@@ -48,6 +49,12 @@ def main():
     langs = Counter()
     seen = set()
     started = time.perf_counter()
+    digest = hashlib.sha256()
+    with args.archive.open("rb") as fh:
+        for chunk in iter(lambda:fh.read(1024*1024),b""):
+            digest.update(chunk)
+    archive_sha = digest.hexdigest()
+    counts["repeated_publication_occurrences"] = 0
 
     def flush(k):
         if buffers[k]:
@@ -62,8 +69,11 @@ def main():
         for r in iter_records(args.archive):
             pid = r["publication_id"]
             if pid in seen:
-                raise ValueError(f"Duplicate publication identity: {pid}")
+                counts["repeated_publication_occurrences"] += 1
             seen.add(pid)
+            rid = source_record_id(archive_sha, r["source_outer_member"],
+                                   r["source_member"], r["record_ordinal"])
+            r["record_id"] = rid
             kinds[r["kind"]] += 1
             counts["input_records"] += 1
             for key in ("titles","abstracts","citations"):
@@ -77,9 +87,9 @@ def main():
             buffers["publications"].append(row)
             for typ in ("titles","abstracts"):
                 for entry in r[typ]:
-                    buffers["texts"].append({"publication_id":pid,"type":typ,**entry})
+                    buffers["texts"].append({"record_id":rid,"publication_id":pid,"type":typ,**entry})
                     langs[typ+":"+entry["language"]] += 1
-            buffers["citations"].extend({"publication_id":pid,**c} for c in r["citations"])
+            buffers["citations"].extend({"record_id":rid,"publication_id":pid,**c} for c in r["citations"])
             if counts["input_records"] % 500 == 0:
                 for k in SCHEMAS:
                     flush(k)
@@ -92,15 +102,12 @@ def main():
             writer.close()
     if counts["publications"] != args.expected or counts["input_records"] != args.expected:
         raise RuntimeError(f"Count mismatch: {dict(counts)}; incomplete stage retained")
-    digest = hashlib.sha256()
-    with args.archive.open("rb") as fh:
-        for chunk in iter(lambda:fh.read(1024*1024),b""):
-            digest.update(chunk)
-    report = {"source":args.archive.name,"sha256":digest.hexdigest(),
+    counts["distinct_publication_ids"] = len(seen)
+    report = {"schema_version":2,"source":args.archive.name,"sha256":archive_sha,
               "expected":args.expected,"counts":dict(counts),"kinds":dict(kinds),
               "text_languages":dict(langs),"seconds":time.perf_counter()-started,
               "file_bytes":{p.name:p.stat().st_size for p in temp.glob("*.parquet")},
-              "notes":"Backfile pilot. NPL citation text omitted, party names omitted; no update semantics or schema validation."}
+              "notes":"Source occurrences preserved; join by record_id, not publication_id. NPL citation text and structured party names omitted; no update semantics or schema validation."}
     (temp/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
     temp.rename(args.out)
     print(json.dumps(report,indent=2))
