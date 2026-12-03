@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-03",
+  "model": "facebook/dinov2-base",
+  "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+  "vectors": 58,
+  "dimensions": 768,
+  "publication_join": "passed",
+  "distinct_publications": 9,
+  "index_embedding_seconds": 1.0713295652531087,
+  "image_transform_tests": {
+    "resize_half": {
+      "hit_at_1": 1,
+      "hit_at_5": 1
+    },
+    "rotation_10": {
+      "hit_at_1": 0.8620689655172413,
+      "hit_at_5": 1
+    }
+  },
+  "index_size_reported": "175K",
+  "successful_job_id": null,
+  "repeat_job": 3695754,
+  "repeat_status": "refused existing output",
+  "limitations": "Transformed indexed images only; no independent relevance or family-level evaluation."
+}

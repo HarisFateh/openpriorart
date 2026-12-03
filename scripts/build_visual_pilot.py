@@ -20,7 +20,10 @@ def main():
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--publications", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--test-limit", type=int, default=200)
     a = p.parse_args()
+    if a.test_limit < 1:
+        p.error("Test limit must be positive")
     if a.out.exists():
         p.error("Output exists")
     stage = a.out.with_name(a.out.name+".partial")
@@ -33,13 +36,12 @@ def main():
     missing = sorted({r["publication_id"] for r in rows} - pubs)
     if missing:
         raise ValueError(f"Unmatched publication IDs: {missing}")
-    images = []
-    for r in rows:
+    def read_image(r):
         path = a.data/r["path"]
         if hashlib.sha256(path.read_bytes()).hexdigest() != r["png_sha256"]:
             raise ValueError(f"Image hash mismatch: {path}")
         with Image.open(path) as im:
-            images.append(im.convert("RGB"))
+            return im.convert("RGB")
     processor = AutoImageProcessor.from_pretrained(MODEL, revision=REV, local_files_only=True)
     model = AutoModel.from_pretrained(MODEL, revision=REV, local_files_only=True,
                                       use_safetensors=True).to("cuda").eval()
@@ -59,20 +61,25 @@ def main():
         return v
     torch.cuda.synchronize()
     start = time.perf_counter()
-    v = embed(images)
+    chunks = []
+    for i in range(0,len(rows),16):
+        chunks.append(embed([read_image(r) for r in rows[i:i+16]]))
+    v = np.ascontiguousarray(np.concatenate(chunks),dtype=np.float32)
     torch.cuda.synchronize()
     seconds = time.perf_counter()-start
     ix = faiss.IndexFlatIP(v.shape[1])
     ix.add(v)
+    selected = np.random.default_rng(42).choice(len(rows), min(a.test_limit,len(rows)), replace=False)
+    images = [read_image(rows[int(i)]) for i in selected]
     tests = {}
     for name, transformed in [
         ("resize_half",[im.resize((max(1,im.width//2),max(1,im.height//2))) for im in images]),
         ("rotation_10",[im.rotate(10,expand=True,fillcolor="white") for im in images]),
     ]:
         scores, hits = ix.search(embed(transformed), min(5,len(rows)))
-        tests[name] = {"hit_at_1":float(np.mean(hits[:,0]==np.arange(len(rows)))),
-                       "hit_at_5":float(np.mean(np.any(hits==np.arange(len(rows))[:,None],axis=1)))}
-    scores,hits = ix.search(v,min(6,len(rows)))
+        tests[name] = {"hit_at_1":float(np.mean(hits[:,0]==selected)),
+                       "hit_at_5":float(np.mean(np.any(hits==selected[:,None],axis=1)))}
+    scores,hits = ix.search(v[:5],min(6,len(rows)))
     examples = []
     for i in range(min(5,len(rows))):
         neighbors = [{"drawing_id":rows[j]["drawing_id"],"publication_id":rows[j]["publication_id"],
@@ -83,7 +90,7 @@ def main():
     (stage/"drawings.jsonl").write_text("".join(json.dumps(r)+"\n" for r in rows))
     report = {"model":MODEL,"revision":REV,"vectors":ix.ntotal,"dimensions":ix.d,
               "publication_join":"passed","distinct_publications":len({r["publication_id"] for r in rows}),
-              "index_embedding_seconds":seconds,"image_transform_tests":tests,"examples":examples,
+              "index_embedding_seconds":seconds,"test_images":len(selected),"image_transform_tests":tests,"examples":examples,
               "note":"Transformed copies of indexed images test instance recovery only; no independent relevance or family-level evaluation."}
     (stage/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
     stage.rename(a.out)

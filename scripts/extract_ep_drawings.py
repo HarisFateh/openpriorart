@@ -20,7 +20,10 @@ def main():
     p.add_argument("archive", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--limit", type=int, default=200)
+    p.add_argument("--offset", type=int, default=0)
     a = p.parse_args()
+    if a.offset < 0:
+        p.error("Offset must be nonnegative")
     if not 1 <= a.limit <= 1000:
         p.error("Limit must be 1–1000 nested archives")
     if a.out.exists():
@@ -38,7 +41,7 @@ def main():
     warnings.simplefilter("error", Image.DecompressionBombWarning)
     with zipfile.ZipFile(a.archive) as z:
         members = [x for x in z.infolist() if x.filename.startswith("DOC/") and x.filename.lower().endswith(".zip")]
-        for outer in members[:a.limit]:
+        for outer in members[a.offset:a.offset+a.limit]:
             counts["sampled_archives"] += 1
             if outer.file_size > 128*1024**2:
                 counts["skipped_large_archives"] += 1
@@ -119,11 +122,11 @@ def main():
         for row in rows:
             fh.write(json.dumps(row,ensure_ascii=False)+"\n")
     report={"archive":a.archive.name,"archive_sha256":archive_sha,"nested_archives":len(members),
-            "counts":dict(counts),"extracted_drawings":len(rows),"distinct_publications":len(pubs),
+            "offset":a.offset,"limit":a.limit,"counts":dict(counts),"extracted_drawings":len(rows),"distinct_publications":len(pubs),
             "distinct_source_image_hashes":len({r["source_sha256"] for r in rows}),
             "png_bytes":sum((stage/r["path"]).stat().st_size for r in rows),
             "examples":rows[:3],"errors_sample":errors,
-            "note":"First bounded archive sample, not representative. Only XML drawing figure references; single-page images. Publication-text joins and visual relevance not yet validated."}
+            "note":"Bounded ordered archive sample, not representative. Only XML drawing figure references; single-page images. Publication-text joins and visual relevance not yet validated."}
     (stage/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
     stage.rename(a.out)
     print(json.dumps(report,indent=2))

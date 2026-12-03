@@ -71,3 +71,5 @@ Vision V1 end-to-end pilot passed (job 3695116): 225 generated tokens in 26.82 s
 EP XML drawing audit snippet confirms img/file within figure/drawings, distinct abstract/maths/search-report contexts, and root id differs from publication number. Bounded provenance-preserving drawing extraction prepared; execution and text joins pending. [Audit](vision/ep_drawing_reference_audit.json).
 
 EP drawing extraction pilot completed: 58 XML-linked drawings from nine publications across 200 sampled archives; no reported errors. [Results](vision/ep_drawing_extraction_pilot.json). DINOv2 direct visual index and transformed-instance recovery pilot prepared, including publication join and image hash checks. Execution pending; no independent relevance evaluation.
+
+DINOv2 pilot passed: 58 vectors, 768 dimensions, nine publication IDs joined; half-resolution Hit@1 1.0, rotation 10 degrees Hit@1 0.862069; both Hit@5 1.0. [Results](vision/direct_visual_pilot.json). Added extraction offset, streaming image batches, bounded transformation tests and publication-grouped arbitrary-image query CLI. Expanded corpus and query execution pending.
