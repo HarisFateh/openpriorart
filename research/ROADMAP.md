@@ -55,3 +55,5 @@ Pinned PaECTER snapshot downloaded on LUMI (11 files, 2.6G cache). Offline pretr
 LUMI pretrained PaECTER precision test passed, job 24247465: FP32 86.13 sequences/s, BF16 252.23 sequences/s at identical batch 64 and length 512; paired cosine mean 0.99999356. [Results](infrastructure/lumi_paecter_precision.json) and [figure](infrastructure/lumi_paecter_precision.svg). Synthetic text only; real-data eligibility and retrieval evaluation remain pending.
 
 Product strategy formalized: Search, Intelligence and Protection are core product pillars; Vision is a dedicated cross-cutting research module. Shared graph, agents, evidence and data infrastructure support all pillars. [Product strategy and comparative evaluation gates](PRODUCT_STRATEGY.md). Implementation pending; superiority requires matched independent evaluation.
+
+First automated new partition 001_B completed and backed up (1,509,622 records; 108 repeated identifiers; 984.99 s normalization). Total completed 3,780,088 source records. 001_C in progress, batch not yet complete. [Report](epo/docdb_batch_001_B.json). English abstract index builder and bounded EP drawing inventory prepared; execution pending.

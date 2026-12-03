@@ -1,0 +1,32 @@
+{
+  "job": 3692817,
+  "partition": "001_B",
+  "expected": 1509622,
+  "sha256": "705d5b4ab3ef619af6fb1df29af9cecfea97e0a61d6cecaac5e0afa1858ff210",
+  "counts": {
+    "input_records": 1509622,
+    "publications": 1509622,
+    "distinct_publication_ids": 1509514,
+    "repeated_publication_occurrences": 108,
+    "with_titles": 1505743,
+    "with_abstracts": 658171,
+    "with_citations": 345155,
+    "missing_publication_date": 13,
+    "with_family": 1509615,
+    "texts": 2163925,
+    "citations": 1056650
+  },
+  "seconds": 984.9873741548508,
+  "file_bytes": {
+    "texts": 192221179,
+    "publications": 340901435,
+    "citations": 35796614
+  },
+  "backup": {
+    "matching": 4,
+    "differences": 0
+  },
+  "next_partition": "001_C",
+  "last_progress": 745000,
+  "batch_complete": false
+}
