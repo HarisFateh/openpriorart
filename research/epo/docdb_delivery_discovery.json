@@ -1,0 +1,9 @@
+{
+  "product_id": 14,
+  "delivery_id": 3436,
+  "metadata_url": "https://publication-bdds.apps.epo.org/bdds/bdds-bff-service/prod/api/public/products/14",
+  "reported_archives": 170,
+  "groups": 35,
+  "checksum_format": "40 hexadecimal characters; SHA-1 hypothesis pending local verification",
+  "notes": "Metadata supplied by operator. Discovery script reads locally saved JSON and does not download archives."
+}
