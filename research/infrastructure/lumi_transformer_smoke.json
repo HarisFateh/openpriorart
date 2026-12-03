@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-03",
+  "device": "AMD Instinct MI250X",
+  "torch": "2.9.1+rocm6.4",
+  "transformers": "4.57.3",
+  "model": "randomly initialized BertModel",
+  "config": {
+    "vocab_size": 30522,
+    "hidden_size": 256,
+    "num_hidden_layers": 4,
+    "num_attention_heads": 4,
+    "intermediate_size": 1024
+  },
+  "parameters": 11170560,
+  "batch_size": 32,
+  "sequence_length": 512,
+  "iterations": 20,
+  "output_shape": [
+    32,
+    512,
+    256
+  ],
+  "runs": [
+    {
+      "job": 24240498,
+      "warmups": 1,
+      "sequences": 640,
+      "seconds": 0.14251239318400621,
+      "sequences_per_second": 4490.837503329679,
+      "peak_gpu_memory_gib": 0.3037729263305664,
+      "status": "passed"
+    },
+    {
+      "job": 24246676,
+      "warmups": 3,
+      "sequences": 640,
+      "seconds": 0.14509407500736415,
+      "sequences_per_second": 4410.931321403146,
+      "peak_gpu_memory_gib": 0.3037729263305664,
+      "status": "passed"
+    }
+  ],
+  "notes": "Repeated synthetic inputs, GPU inference timing only; excludes model load, tokenization and I/O. Not a real patent embedding benchmark. No patent data transferred."
+}

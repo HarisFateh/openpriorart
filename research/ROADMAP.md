@@ -12,7 +12,7 @@
 
 1. Claim passage index built on Roihu (64,471 vectors). Test evidence retrieval and compare against document-level search without overwriting existing indexes.
 2. Historical EP and worldwide DOCDB ingestion: obtain authoritative delivery manifests, schema samples and access terms; sequential staging, checksums and restartable processing.
-3. LUMI portability: allocation and synthetic GPU test verified. Next: synthetic transformer inference and distributed training smoke tests. Verify data eligibility before transfer (especially personal data).
+3. LUMI portability: allocation and synthetic GPU test verified. Synthetic Transformer inference passed in two GPU jobs. Next: representative model inference and distributed training smoke tests. Verify data eligibility before transfer (especially personal data).
 4. Research: passage retrieval on benchmark, patent-specific supervised ranking with temporal/family separation, multilingual evaluation, graph retrieval. Keep a held-out evaluation independent of tuning.
 5. Product: private research UI and evidence comparison; commercial hosting must use resources permitted for that purpose.
 
@@ -29,3 +29,5 @@ Two additional DOCDB partitions (026_C and 001_A) downloaded and outer CRC verif
 DOCDB delivery metadata endpoint identified (product 14, delivery 3436, 170 archives). Metadata manifest builder executed successfully; all three local SHA-1 checks matched publisher metadata. [Verification](epo/docdb_manifest_verification.json). No mass download authorized by this step.
 
 DOCDB collision diagnosed: AT13317U8 has distinct DOCDB IDs and publication dates, with different citation counts. Schema v2 preserves source occurrences and links child tables by record_id. Rebuild all partitions into a separate v2 root; do not combine v1 and v2. Execution validation pending. US grant v1 backup verified (4 files, zero differences). [Diagnostic](epo/docdb_identity_collision.json).
+
+LUMI synthetic BERT inference passed in jobs 24240498 and 24246676 (4490.84 and 4410.93 sequences/s; different warmup counts). [Measured report](infrastructure/lumi_transformer_smoke.json). No real patent inference or training measured.
