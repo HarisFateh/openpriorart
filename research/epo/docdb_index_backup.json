@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "verified_at": "2026-12-03T21:59:32",
+  "index": "english_abstracts_v1",
+  "vectors": 770249,
+  "local_size_reported": "3.2G",
+  "transferred_gib": 3.152,
+  "transfer_mib_per_second": 100.18,
+  "elapsed_seconds": 33.6,
+  "matching_files": 3,
+  "differences": 0,
+  "verification": "rclone check --one-way --download",
+  "restore_test": "not performed"
+}
