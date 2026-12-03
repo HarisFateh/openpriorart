@@ -23,3 +23,5 @@ DOCDB pilot: first US backfile partition downloaded and outer CRC passed; source
 DOCDB pilot normalized partition backed up to Allas: four files content-verified, zero differences. [Backup report](epo/docdb_pilot_backup.json).
 
 EP week 49 claim passage index and automated normalized weekly partition backed up to Allas: 11 files content-verified, zero differences. Total bucket 34 objects, 718,834,736 bytes. [Backup report](epo/ep_week49_extended_backup.json). Raw archive backup not verified.
+
+Two additional DOCDB partitions (026_C and 001_A) downloaded and outer CRC verified; EPO statistics report 24,605 and 2,223,256 records respectively. [Acquisition report](epo/docdb_extended_acquisition.json). Normalization and cross-authority validation pending.

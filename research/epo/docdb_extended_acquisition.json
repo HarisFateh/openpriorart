@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-03",
+  "job": 3689906,
+  "delivery": "August 2026 DOCDB backfile",
+  "partitions": [
+    {
+      "filename": "docdb_xml_bck_202634_026_C.zip",
+      "url": "https://publication-bdds.apps.epo.org/bdds/bdds-bff-service/prod/api/public/products/14/delivery/3436/item/10072/download",
+      "sha256": "619af2db7da1bc25779cbb599d059744cf21562513a2a732dcf61f88405dda08",
+      "outer_crc": "passed",
+      "reported_records": 24605,
+      "kinds": {
+        "B1": 1978,
+        "B2": 22627
+      },
+      "authority": "US",
+      "download_mib_approx": 77.1,
+      "download_seconds_approx": 6
+    },
+    {
+      "filename": "docdb_xml_bck_202634_001_A.zip",
+      "url": "https://publication-bdds.apps.epo.org/bdds/bdds-bff-service/prod/api/public/products/14/delivery/3436/item/9942/download",
+      "sha256": "5e6246def94fc667e13cbb4513413c32a9921738cbb22de93575f2463cabba1f",
+      "outer_crc": "passed",
+      "reported_records": 2223256,
+      "observed_authorities": [
+        "AM",
+        "AP",
+        "AR",
+        "AT",
+        "AU"
+      ],
+      "download_mib_approx": 1425,
+      "download_seconds_approx": 109
+    }
+  ],
+  "notes": "Source statistics header counts, not independently normalized counts. Large partition statistics pasted by operator may be incomplete. Checksums locally computed, not independently compared against publisher checksums."
+}
