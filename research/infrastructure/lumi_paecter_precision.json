@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "job": 24247465,
+  "model": "mpi-inno-comp/paecter",
+  "revision": "8fee86cd06a47589b0e57428c48d03261fdcc0cc",
+  "device": "AMD Instinct MI250X",
+  "torch": "2.9.1+rocm6.4",
+  "batch_size": 64,
+  "sequence_length": 512,
+  "iterations": 20,
+  "results": {
+    "float32": {
+      "seconds": 14.861533499788493,
+      "sequences_per_second": 86.12839314450402,
+      "peak_gpu_memory_gib": 2.7346153259277344,
+      "shape": [
+        64,
+        1024
+      ]
+    },
+    "bfloat16": {
+      "seconds": 5.07471804600209,
+      "sequences_per_second": 252.23076206340093,
+      "peak_gpu_memory_gib": 1.4049091339111328,
+      "shape": [
+        64,
+        1024
+      ]
+    }
+  },
+  "mean_paired_cosine": 0.9999935626983643,
+  "min_paired_cosine": 0.9999880790710449,
+  "max_absolute_embedding_difference": 0.0013045072555541992,
+  "note": "Synthetic repeated inputs; no retrieval relevance measurement. Timed model and pooling only, excludes tokenization and I/O.",
+  "status": "passed"
+}

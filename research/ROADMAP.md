@@ -51,3 +51,5 @@ LUMI corrected two-device DDP completed ten optimization steps with full paramet
 PaECTER BF16 retrieval comparison completed, job 3693054: nDCG@100 0.3428222285 versus FP32 0.3428638104; top-100 mean set overlap 0.9952526063. [Full metrics](dapfam/precision_comparison_result.json). BF16 is provisional bulk inference default for this model, pending additional corpus checks; no independent held-out validation.
 
 Pinned PaECTER snapshot downloaded on LUMI (11 files, 2.6G cache). Offline pretrained FP32/BF16 inference and paired-vector comparison script prepared; execution pending. No patent dataset transfer.
+
+LUMI pretrained PaECTER precision test passed, job 24247465: FP32 86.13 sequences/s, BF16 252.23 sequences/s at identical batch 64 and length 512; paired cosine mean 0.99999356. [Results](infrastructure/lumi_paecter_precision.json) and [figure](infrastructure/lumi_paecter_precision.svg). Synthetic text only; real-data eligibility and retrieval evaluation remain pending.
