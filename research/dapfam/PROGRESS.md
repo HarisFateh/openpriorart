@@ -80,7 +80,9 @@ All eight translations returned the intended synthetic document at rank one. Thi
 - [ ] Independent held-out evaluation
 - [x] Truncated claim and multi-view retrieval
 - [x] EP claim passage index construction (64,471 vectors)
-- [ ] Claim passage retrieval and independent relevance evaluation
+- [x] Claim passage retrieval smoke test
+- [x] Automated EP local archive pipeline and restart skip
+- [ ] Feature-level ranking execution test and independent relevance evaluation
 - [ ] Temporal examiner-citation benchmark
 - [x] Authenticated EPO OPS connectivity smoke test (HTTP 200 for authentication and bibliography)
 - [x] First EPO bulk archive downloaded and 100-record pilot parsed; [ingestion results](../epo/README.md)

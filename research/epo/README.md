@@ -44,4 +44,8 @@ Slurm 3680245: 63,125 English claims from 4,661 publications, 64,471 passage vec
 
 ![Claim passage indexing](figures/claim-passages.svg)
 
-Next: test evidence retrieval and worldwide corpus acquisition. Acquisition job 3681012 failed before processing because the filename regex expected one extra zero; corrected in this revision with regression tests added (not yet run on Roihu). The server is not a public deployment. No family-level deduplication. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.
+## Automated acquisition and passage search smoke tests
+
+Week 49 automated provenance reports 147.34 seconds, 9,501,309,543 source bytes, matching source SHA-256 and 6,697 retained publications. Restart job 3681414 skipped the completed partition. Passage search job 3681422 returned five passages from three publications; one publication occupied three positions. [Measured report](acquisition_and_passage_smoke_W49.json). This is not a relevance benchmark. Filename regression suite execution not reported.
+
+Next: test explicit multi-feature similarity ranking using `scripts/search_features.py` (new, not execution-tested) and expand historical corpus. Scores are uncalibrated and not evidence of legal disclosure. The server is not a public deployment. No family-level deduplication. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.

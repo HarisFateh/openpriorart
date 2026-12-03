@@ -1,0 +1,68 @@
+{
+  "acquisition": {
+    "week": "2026-W49",
+    "filename": "EPRTBJV2026000049001001.zip",
+    "raw_sha256": "7f0605d846007cb5306bc7bf8db8e9cc9b624687ccda5cb92e70cca3ae8e61ad",
+    "raw_bytes": 9501309543,
+    "parsed_sha256": "9d3486c63618f8921b6ac876231b27c15022433b24da9546de55337afeac605e",
+    "counts": {
+      "input_records": 6697,
+      "patents": 6697,
+      "texts": 20091,
+      "claims": 131977,
+      "citations": 21519
+    },
+    "file_bytes": {
+      "patents.parquet": 862904,
+      "texts.parquet": 90155305,
+      "claims.parquet": 13784370,
+      "citations.parquet": 1209607
+    },
+    "seconds": 147.33976429095492,
+    "restart_skip_job": 3681414,
+    "processing_job": null
+  },
+  "passage_search": {
+    "job": 3681422,
+    "query": "A vehicle controller predicts trajectories of surrounding vehicles using vehicle-to-vehicle communication and adjusts acceleration to prevent collisions at intersections",
+    "results": [
+      {
+        "publication_id": "EP4361998B1",
+        "claim_number": 8,
+        "token_start": 0,
+        "token_end": 118,
+        "cosine": 0.9531141519546509
+      },
+      {
+        "publication_id": "EP4301645B1",
+        "claim_number": 7,
+        "token_start": 0,
+        "token_end": 33,
+        "cosine": 0.9495897889137268
+      },
+      {
+        "publication_id": "EP4301645B1",
+        "claim_number": 12,
+        "token_start": 0,
+        "token_end": 41,
+        "cosine": 0.9486701488494873
+      },
+      {
+        "publication_id": "EP4301645B1",
+        "claim_number": 10,
+        "token_start": 0,
+        "token_end": 40,
+        "cosine": 0.9467555284500122
+      },
+      {
+        "publication_id": "EP4847885A2",
+        "claim_number": 10,
+        "token_start": 0,
+        "token_end": 37,
+        "cosine": 0.9461684226989746
+      }
+    ],
+    "unique_publications": 3,
+    "notes": "Qualitative smoke test, no accuracy judgments; no raw passages published."
+  }
+}
