@@ -33,7 +33,7 @@ not a directly comparable commercial or official benchmark.
 * Writes JSON Lines plus a data-quality report for every week processed.
 
 * Authenticated EPO OPS v3.2 connectivity verified in a standalone smoke test.
-  First public EP weekly archive downloaded and 100 A1 records parsed without errors.
+  First complete public EP weekly archive processed: 6,697 publications, zero reported parsing errors; ZIP and GZIP integrity checks passed.
   [EPO ingestion pilot results](research/epo/README.md). Reusable API integration and
   full-week acquisition at scale remain under development.
 

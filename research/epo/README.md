@@ -8,4 +8,10 @@
 
 [Aggregate pilot report](pilot_2026_W49.json). This is not a representative sample, and the full archive has not yet been parsed or CRC-tested. The local archive checksum was generated but not supplied. No raw patent records, credentials or account identifiers are published here.
 
-Next: complete weekly parse; audit counts, failures and text coverage; normalize document and citation tables; build a local retrieval prototype. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.
+## Full weekly delivery
+
+![Full ingestion](figures/ingestion-full.svg)
+
+6,697 publications, 4,896 with claims, 1,416 search reports, 5,506 search-report citation records. 72.4 seconds, zero reported parse errors. Outer ZIP CRC and processed GZIP integrity tests passed. Approximate 9,061 MiB raw to 82 MiB structured text (~99.1% reduction); images/PDFs are not retained in the text output. See [full measured report and SHA-256](full_2026_W49.json). This supersedes the pilot's pending archive integrity status. No assertion of unique patent families or complete semantic extraction.
+
+Next: normalize document and citation tables; build a local retrieval prototype. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.

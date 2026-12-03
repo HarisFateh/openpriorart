@@ -1,0 +1,84 @@
+{
+  "delivery": "2026/049",
+  "source": "EPRTBJV2026000049001001.zip",
+  "sha256": "7f0605d846007cb5306bc7bf8db8e9cc9b624687ccda5cb92e70cca3ae8e61ad",
+  "parse_job": 3677077,
+  "outer_zip_crc_job": 3677170,
+  "outer_zip_crc_pass": true,
+  "processed_gzip_pass": true,
+  "seconds": 72.4,
+  "documents": {
+    "EPNWA1": 3237,
+    "EPNWB1": 2703,
+    "EPNWA2": 358,
+    "EPNWA3": 338,
+    "EPNWB2": 33,
+    "EPW1B8": 20,
+    "EPW1A8": 4,
+    "EPNWB3": 2,
+    "EPW1A9": 1,
+    "EPW2A9": 1
+  },
+  "errors": {},
+  "bibliographic_only": {
+    "EPNWA1": 1394,
+    "EPNWA2": 45,
+    "EPW1B8": 9,
+    "EPW1A8": 1
+  },
+  "with_claims": {
+    "EPNWB1": 2703,
+    "EPNWA1": 1843,
+    "EPNWA2": 313,
+    "EPNWB2": 33,
+    "EPNWB3": 2,
+    "EPW1A9": 1,
+    "EPW2A9": 1
+  },
+  "claim_languages": {
+    "en": 4661,
+    "de": 2929,
+    "fr": 2782
+  },
+  "with_search_report": {
+    "EPNWA1": 1078,
+    "EPNWA3": 338
+  },
+  "with_grant_citations": {
+    "EPNWB1": 2630,
+    "EPNWB2": 33,
+    "EPW1B8": 19,
+    "EPNWB3": 2
+  },
+  "citation_types": {
+    "patent": 4724,
+    "npl": 782
+  },
+  "citation_categories": {
+    "A": 2278,
+    "X": 1317,
+    "Y": 732,
+    "A,X": 405,
+    "X,Y": 312,
+    "A,Y": 155,
+    "A,X,Y": 94,
+    "A,D": 66,
+    "P,X": 28,
+    "T": 27,
+    "E": 21,
+    "D,Y": 18,
+    "D,X": 16,
+    "A,P": 13,
+    "D,X,Y": 9,
+    "A,P,X": 5,
+    "A,D,Y": 4,
+    "A,D,X": 2,
+    "L": 1,
+    "A,D,X,Y": 1,
+    "P,X,Y": 1,
+    "A,D,P": 1
+  },
+  "unparsed_rel_claims": {},
+  "processed_size_mib_approx": 82,
+  "raw_size_mib_approx": 9061
+}
