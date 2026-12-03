@@ -20,4 +20,12 @@ Slurm 3678670: 6,697 input and publication rows, 20,091 language text rows, 131,
 
 ![Normalized storage](figures/normalized-storage.svg)
 
-Next: run `scripts/search_ep.py` to build three English PaECTER indexes with technical-text presence filters and test RRF search. New search code not yet execution-tested; no legal or family-level deduplication. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.
+## First operational semantic search
+
+GPU job 3678916 built 11,897 embeddings across three views in 99.77 seconds (sum of measured view times), covering 4,987 unique publication IDs. Three CPU search jobs returned five results each. Qualitative smoke tests only; no accuracy or legal relevance claim. Allas backup: 19 objects, 241,521,135 bytes; five database files and eight index files content-verified, zero differences.
+
+![Search coverage](figures/search-coverage.svg)
+
+[Measured index, search and backup report](search_2026_W49.json).
+
+Next: test the new persistent search engine and loopback-only research web interface on a Slurm compute node. The server is not a public deployment. No family-level deduplication. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.

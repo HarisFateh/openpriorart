@@ -91,39 +91,57 @@ def build(args):
     print(json.dumps(manifest,indent=2))
 
 
+class SearchEngine:
+    """Load model and trusted local indexes once; reuse for subsequent queries."""
+
+    def __init__(self, path, device="cpu"):
+        self.device = device
+        self.manifest = json.loads((path/"manifest.json").read_text())
+        if self.manifest["revision"] != REV:
+            raise ValueError("Model revision mismatch")
+        self.tokenizer, self.model = load(device)
+        self.indexes = {}
+        for view in VIEWS:
+            index = faiss.read_index(str(path/(view+".faiss")))
+            ids = json.loads((path/(view+"_ids.json")).read_text())
+            if len(ids) != index.ntotal or len(set(ids)) != len(ids):
+                raise ValueError("Index/ID mismatch")
+            self.indexes[view] = (index, ids)
+        self.display = pd.read_parquet(path/"display.parquet").set_index("publication_id")
+
+    def search(self, query, top_k=10, mode="multi"):
+        if not query.strip() or len(query) > 16000:
+            raise ValueError("Query must contain 1–16000 characters")
+        if not 1 <= top_k <= 100:
+            raise ValueError("top-k must be between 1 and 100")
+        if mode not in ("multi", *VIEWS):
+            raise ValueError("Unknown search mode")
+        start = time.perf_counter()
+        q = encode([query],self.tokenizer,self.model,self.device,1)
+        scores, evidence = {}, {}
+        for view in (VIEWS if mode=="multi" else [mode]):
+            index, ids = self.indexes[view]
+            distances, indices = index.search(q,min(index.ntotal,max(100,top_k)))
+            for rank,(score,i) in enumerate(zip(distances[0],indices[0]),1):
+                if i < 0:
+                    continue
+                pid = ids[int(i)]
+                scores[pid] = scores.get(pid,0.)+1/(60+rank)
+                evidence.setdefault(pid,{})[view] = {"rank":rank,"cosine":float(score)}
+        results = []
+        for pid in sorted(scores,key=lambda p:(-scores[p],p))[:top_k]:
+            row = self.display.loc[pid]
+            results.append({"publication_id":pid,"title":row.title,
+                            "abstract_excerpt":row.abstract[:350],
+                            "rrf_score":scores[pid],"views":evidence[pid]})
+        return {"query":query,"mode":mode,"results":results,
+                "elapsed_seconds":time.perf_counter()-start,
+                "note":"Exploratory English semantic search, not novelty or legal assessment."}
+
+
 def search(args):
-    if not args.query.strip():
-        raise ValueError("Empty query")
-    if args.top_k < 1:
-        raise ValueError("top-k must be positive")
-    manifest = json.loads((args.index/"manifest.json").read_text())
-    if manifest["revision"] != REV:
-        raise ValueError("Model revision mismatch")
-    tokenizer,model = load(args.device)
-    q = encode([args.query],tokenizer,model,args.device,1)
-    scores = {}
-    evidence = {}
-    for view in VIEWS:
-        index = faiss.read_index(str(args.index/(view+".faiss")))
-        ids = json.loads((args.index/(view+"_ids.json")).read_text())
-        if len(ids) != index.ntotal:
-            raise ValueError("Index/ID count mismatch")
-        distances, indices = index.search(q,min(index.ntotal,max(100,args.top_k)))
-        for rank,(score,i) in enumerate(zip(distances[0],indices[0]),1):
-            if i < 0:
-                continue
-            pid = ids[int(i)]
-            scores[pid] = scores.get(pid,0.)+1/(60+rank)
-            evidence.setdefault(pid,{})[view] = {"rank":rank,"cosine":float(score)}
-    display = pd.read_parquet(args.index/"display.parquet").set_index("publication_id")
-    results = []
-    for pid in sorted(scores,key=lambda p:(-scores[p],p))[:args.top_k]:
-        row = display.loc[pid]
-        results.append({"publication_id":pid,"title":row.title,
-                        "abstract_excerpt":row.abstract[:350],
-                        "rrf_score":scores[pid],"views":evidence[pid]})
-    print(json.dumps({"query":args.query,"results":results,
-                      "note":"Exploratory English semantic search, not novelty or legal assessment."},
+    engine = SearchEngine(args.index,args.device)
+    print(json.dumps(engine.search(args.query,args.top_k,args.mode),
                      indent=2,ensure_ascii=False))
 
 
@@ -141,6 +159,7 @@ def main():
     p.add_argument("--query",required=True)
     p.add_argument("--top-k",type=int,default=10)
     p.add_argument("--device",choices=["cuda","cpu"],default="cpu")
+    p.add_argument("--mode",choices=["multi",*VIEWS],default="multi")
     p.set_defaults(func=search)
     args = parser.parse_args()
     args.func(args)

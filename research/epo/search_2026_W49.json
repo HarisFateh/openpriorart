@@ -1,0 +1,113 @@
+{
+  "index": {
+    "model": "mpi-inno-comp/paecter",
+    "revision": "8fee86cd06a47589b0e57428c48d03261fdcc0cc",
+    "max_length": 512,
+    "pooling": "mean",
+    "language": "en",
+    "batch_size": 32,
+    "device": "cuda",
+    "source": "2026-W49",
+    "source_text_sha256": "4c7b1507e0622e6d63df8326d91063d93d471a6f712799bdb3f2d31a53437c04",
+    "english_rows": 6697,
+    "nonempty_fields": {
+      "title": 6697,
+      "abstract": 2249,
+      "claims_text": 4661
+    },
+    "views": {
+      "abstract": {
+        "documents": 2249,
+        "dimensions": 1024,
+        "seconds": 13.631738379132003
+      },
+      "claims": {
+        "documents": 4661,
+        "dimensions": 1024,
+        "seconds": 41.9151349500753
+      },
+      "combined": {
+        "documents": 4987,
+        "dimensions": 1024,
+        "seconds": 44.22141851205379
+      }
+    },
+    "peak_gpu_memory_gib": 2.0740928649902344,
+    "job": 3678916
+  },
+  "search_smoke_tests": [
+    {
+      "job": 3679015,
+      "query": "Cooperative autonomous vehicles using vehicle-to-vehicle communication and predictive control to prevent collisions at urban intersections",
+      "ids": [
+        "EP4847885A2",
+        "EP4847884A1",
+        "EP4848075A1",
+        "EP4848253A1",
+        "EP4848251A1"
+      ],
+      "scores": [
+        0.04839549075403121,
+        0.04666516279419505,
+        0.04529532967032967,
+        0.04443926202321725,
+        0.04272954074684428
+      ]
+    },
+    {
+      "job": 3679056,
+      "query": "Solid state lithium battery using a ceramic electrolyte to improve energy density and prevent dendrite formation",
+      "ids": [
+        "EP4848391A1",
+        "EP4848362A1",
+        "EP4848369A1",
+        "EP4848372A1",
+        "EP4848368A1"
+      ],
+      "scores": [
+        0.04814747488101534,
+        0.0471386476426799,
+        0.04620592054390803,
+        0.04534213829988478,
+        0.045015870871884925
+      ]
+    },
+    {
+      "job": 3679086,
+      "query": "Adaptive beamforming and interference mitigation for wireless communication using a massive MIMO antenna array",
+      "ids": [
+        "EP4848612A2",
+        "EP4848611A1",
+        "EP4848605A1",
+        "EP4848639A1",
+        "EP4848613A2"
+      ],
+      "scores": [
+        0.04817150063051703,
+        0.048131080389144903,
+        0.047891458495966696,
+        0.04642338900734423,
+        0.04526926877470356
+      ]
+    }
+  ],
+  "backup": {
+    "date": "2026-12-03",
+    "objects": 19,
+    "bytes": 241521135,
+    "uploaded": {
+      "parquet_files": 5,
+      "index_files": 8,
+      "processed_files": 4,
+      "manifest_files": 1
+    },
+    "download_verified": {
+      "parquet_files": 5,
+      "index_files": 8,
+      "differences": 0
+    },
+    "raw_archive_backed_up": false,
+    "notes": "JSONL and manifest uploaded but not independently content-checked in this report."
+  },
+  "limitations": "Three qualitative queries; no relevance judgments. IDs and RRF scores only, no raw text. Search latency not measured."
+}
