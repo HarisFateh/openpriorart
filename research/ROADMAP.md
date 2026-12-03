@@ -24,6 +24,6 @@ DOCDB pilot normalized partition backed up to Allas: four files content-verified
 
 EP week 49 claim passage index and automated normalized weekly partition backed up to Allas: 11 files content-verified, zero differences. Total bucket 34 objects, 718,834,736 bytes. [Backup report](epo/ep_week49_extended_backup.json). Raw archive backup not verified.
 
-Two additional DOCDB partitions (026_C and 001_A) downloaded and outer CRC verified; EPO statistics report 24,605 and 2,223,256 records respectively. [Acquisition report](epo/docdb_extended_acquisition.json). Normalization and cross-authority validation pending.
+Two additional DOCDB partitions (026_C and 001_A) downloaded and outer CRC verified; EPO statistics report 24,605 and 2,223,256 records respectively. [Acquisition report](epo/docdb_extended_acquisition.json). US grant partition normalized successfully (24,605 records); international partition stopped on duplicate publication identity AT13317U8 after at least 225,000 records. [Results](epo/docdb_extended_results.json). Cross-authority validation pending.
 
-DOCDB delivery metadata endpoint identified (product 14, delivery 3436, 170 archives). Metadata-only manifest builder and local checksum verifier implemented; execution pending. No mass download authorized by this step.
+DOCDB delivery metadata endpoint identified (product 14, delivery 3436, 170 archives). Metadata manifest builder executed successfully; all three local SHA-1 checks matched publisher metadata. [Verification](epo/docdb_manifest_verification.json). No mass download authorized by this step.

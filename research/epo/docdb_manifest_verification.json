@@ -1,0 +1,27 @@
+{
+  "job": 3690395,
+  "archive_count": 170,
+  "local_checks": [
+    {
+      "part": "001_A",
+      "bytes": 1495082938,
+      "sha1": "16514949fd4a13ef2a879e1a94b93975db8f9866",
+      "sha256": "5e6246def94fc667e13cbb4513413c32a9921738cbb22de93575f2463cabba1f",
+      "publisher_match": true
+    },
+    {
+      "part": "026_C",
+      "bytes": 80877585,
+      "sha1": "e4d54b7434a42339ce0af26237c62c5548987d1c",
+      "sha256": "619af2db7da1bc25779cbb599d059744cf21562513a2a732dcf61f88405dda08",
+      "publisher_match": true
+    },
+    {
+      "part": "031_E",
+      "bytes": 38653195,
+      "sha1": "c5864f7fe7ce9dd3875bf2f5d50640695bcfcb25",
+      "sha256": "11f1189d29d8bbf8fe3823994c451091a2b0d13a09c37a771fa564897daf243b",
+      "publisher_match": true
+    }
+  ]
+}

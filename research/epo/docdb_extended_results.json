@@ -1,0 +1,40 @@
+{
+  "successful": {
+    "job": 3689957,
+    "partition": "026_C",
+    "counts": {
+      "input_records": 24605,
+      "with_titles": 24319,
+      "with_abstracts": 24319,
+      "with_citations": 24297,
+      "missing_publication_date": 285,
+      "with_family": 24320,
+      "publications": 24605,
+      "texts": 48638,
+      "citations": 837465
+    },
+    "kinds": {
+      "B2": 22627,
+      "B1": 1978
+    },
+    "text_languages": {
+      "titles:en": 24319,
+      "abstracts:en": 24319
+    },
+    "seconds": 32.49109087605029,
+    "file_bytes": {
+      "texts": 5753436,
+      "publications": 5339707,
+      "citations": 10130040
+    }
+  },
+  "failed": {
+    "job": 3690196,
+    "partition": "001_A",
+    "expected": 2223256,
+    "progress_at_least": 225000,
+    "error": "Duplicate publication identity: AT13317U8",
+    "complete": false
+  },
+  "notes": "Duplicate cause unknown; retain partial output separately and investigate source identity before restarting."
+}
