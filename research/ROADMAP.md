@@ -67,3 +67,5 @@ Large DOCDB abstract index backed up to Allas, 3.152 GiB, three matching files, 
 Vision Qwen2.5-VL-7B pinned snapshot downloaded (15 files; reported Apache 2.0). Local image-to-text-to-DOCDB retrieval baseline prepared with invented diagram, saved image/description/results, optional family grouping. Execution pending; no direct visual similarity or relevance claims.
 
 Vision V1 end-to-end pilot passed (job 3695116): 225 generated tokens in 26.82 s, five distinct DOCDB families retrieved from 770,249 vectors. Four component labels identified but exact feedback connection misinterpreted. [Results](vision/pilot_001.json). Bounded XML/image-reference audit prepared for actual patent drawings; execution pending.
+
+EP XML drawing audit snippet confirms img/file within figure/drawings, distinct abstract/maths/search-report contexts, and root id differs from publication number. Bounded provenance-preserving drawing extraction prepared; execution and text joins pending. [Audit](vision/ep_drawing_reference_audit.json).

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-03",
+  "source": "operator-provided partial audit output",
+  "observations": [
+    {
+      "publication_id": "EP4847155A1",
+      "xml_id": "EP24173952A1",
+      "drawing_examples": [
+        "imgf0001.tif",
+        "imgf0002.tif",
+        "imgf0003.tif"
+      ],
+      "search_report_examples": [
+        "srep0001.tif",
+        "srep0002.tif"
+      ]
+    },
+    {
+      "publication_id": "EP4848870A1",
+      "xml_id": "EP23959909A1",
+      "abstract_image": "imgaf001.tif",
+      "math_image_example": "imgb0001.tif"
+    }
+  ],
+  "rules": "Use root country + doc-number + kind; select img within figure within drawings; exclude other XML contexts.",
+  "limitations": "Partial log only, aggregate counts not supplied."
+}
