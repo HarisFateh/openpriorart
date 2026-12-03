@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "archive": "EPRTBJV2026000049001001.zip",
+  "archive_sha256": "7f0605d846007cb5306bc7bf8db8e9cc9b624687ccda5cb92e70cca3ae8e61ad",
+  "sampled_archives": 200,
+  "patent_xml": 200,
+  "drawing_references": 58,
+  "extracted_drawings": 58,
+  "distinct_publications": 9,
+  "distinct_source_image_hashes": 58,
+  "png_bytes": 38290972,
+  "errors_sample": [],
+  "limitations": "Ordered sample, publication joins not yet checked."
+}

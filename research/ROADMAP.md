@@ -69,3 +69,5 @@ Vision Qwen2.5-VL-7B pinned snapshot downloaded (15 files; reported Apache 2.0).
 Vision V1 end-to-end pilot passed (job 3695116): 225 generated tokens in 26.82 s, five distinct DOCDB families retrieved from 770,249 vectors. Four component labels identified but exact feedback connection misinterpreted. [Results](vision/pilot_001.json). Bounded XML/image-reference audit prepared for actual patent drawings; execution pending.
 
 EP XML drawing audit snippet confirms img/file within figure/drawings, distinct abstract/maths/search-report contexts, and root id differs from publication number. Bounded provenance-preserving drawing extraction prepared; execution and text joins pending. [Audit](vision/ep_drawing_reference_audit.json).
+
+EP drawing extraction pilot completed: 58 XML-linked drawings from nine publications across 200 sampled archives; no reported errors. [Results](vision/ep_drawing_extraction_pilot.json). DINOv2 direct visual index and transformed-instance recovery pilot prepared, including publication join and image hash checks. Execution pending; no independent relevance evaluation.
