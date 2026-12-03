@@ -47,3 +47,5 @@ LUMI DDP job 24247341 launched two ranks but failed with unused parameters 69/70
 PaECTER combined-view BF16 encoding completed on Roihu, job 3692887: 45,336 corpus and 1,247 query embeddings, 570.43 corpus documents/s, 1.503 GiB peak allocated GPU memory. [Encoding results](dapfam/precision_encoding_result.json). Retrieval comparison pending; batch size and precision changed jointly.
 
 LUMI corrected two-device DDP completed ten optimization steps with full parameter maximum difference 0.0 and nonzero embedding updates. [Result](infrastructure/lumi_ddp_result.json) and [loss figure](infrastructure/lumi_ddp_loss.svg). No patent retrieval training or multi-node scaling validated.
+
+PaECTER BF16 retrieval comparison completed, job 3693054: nDCG@100 0.3428222285 versus FP32 0.3428638104; top-100 mean set overlap 0.9952526063. [Full metrics](dapfam/precision_comparison_result.json). BF16 is provisional bulk inference default for this model, pending additional corpus checks; no independent held-out validation.
