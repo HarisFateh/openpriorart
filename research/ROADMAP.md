@@ -12,7 +12,7 @@
 
 1. Claim passage index built on Roihu (64,471 vectors). Test evidence retrieval and compare against document-level search without overwriting existing indexes.
 2. Historical EP and worldwide DOCDB ingestion: obtain authoritative delivery manifests, schema samples and access terms; sequential staging, checksums and restartable processing.
-3. LUMI portability: allocation and synthetic GPU test verified. Synthetic Transformer inference passed in two GPU jobs. Next: representative model inference and distributed training smoke tests. Verify data eligibility before transfer (especially personal data).
+3. LUMI portability: allocation and synthetic GPU test verified. Synthetic Transformer inference passed in two GPU jobs. Two-device synthetic DDP training passed. Next: representative pretrained model inference and real relevance-supervised training. Verify data eligibility before transfer (especially personal data).
 4. Research: passage retrieval on benchmark, patent-specific supervised ranking with temporal/family separation, multilingual evaluation, graph retrieval. Keep a held-out evaluation independent of tuning.
 5. Product: private research UI and evidence comparison; commercial hosting must use resources permitted for that purpose.
 
@@ -42,6 +42,8 @@ Roihu resource snapshot: 21G/250G scratch, reported remaining CPU 59,998 BU, GPU
 
 Parallel experiments prepared: DAPFAM PaECTER BF16 combined-view encoding with FP32 retrieval comparison, and LUMI two-device synthetic DDP training. Both require execution validation; no patent data transfer to LUMI.
 
-LUMI DDP job 24247341 launched two ranks but failed with unused parameters 69/70, consistent with unused BERT pooler. Pooler disabled; synthetic loss and full parameter synchronization checks strengthened. Retest pending.
+LUMI DDP job 24247341 launched two ranks but failed with unused parameters 69/70, consistent with unused BERT pooler. Pooler disabled; synthetic loss and full parameter synchronization checks strengthened. Retest passed, job 24247366.
 
 PaECTER combined-view BF16 encoding completed on Roihu, job 3692887: 45,336 corpus and 1,247 query embeddings, 570.43 corpus documents/s, 1.503 GiB peak allocated GPU memory. [Encoding results](dapfam/precision_encoding_result.json). Retrieval comparison pending; batch size and precision changed jointly.
+
+LUMI corrected two-device DDP completed ten optimization steps with full parameter maximum difference 0.0 and nonzero embedding updates. [Result](infrastructure/lumi_ddp_result.json) and [loss figure](infrastructure/lumi_ddp_loss.svg). No patent retrieval training or multi-node scaling validated.

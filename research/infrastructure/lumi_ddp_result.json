@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-03",
+  "job": 24247366,
+  "code_revision": "d495a1100921c28bd61e1c101c09350e52fef28a",
+  "world_size": 2,
+  "steps": 10,
+  "device": "AMD Instinct MI250X",
+  "rank0_losses": [
+    1.3026039600372314,
+    1.1925859451293945,
+    1.0845832824707031,
+    0.9788521528244019,
+    0.8965311646461487,
+    0.7654401659965515,
+    0.6909435391426086,
+    0.633310854434967,
+    0.5563076734542847,
+    0.49931520223617554
+  ],
+  "parameter_max_difference": 0,
+  "embedding_max_update": 0.0008944757282733917,
+  "status": "passed",
+  "limitations": "Single node, synthetic regression objective; no pretrained model or patent data. No measured training throughput or multi-node scaling."
+}
