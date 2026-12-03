@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-03",
+  "partitions": [
+    {
+      "partition": "001_A",
+      "records": 2223256,
+      "with_abstracts": 258184,
+      "english_abstract_entries": 65156,
+      "normalized_bytes": 693882648
+    },
+    {
+      "partition": "001_B",
+      "records": 1509622,
+      "with_abstracts": 658171,
+      "english_abstract_entries": 658170,
+      "normalized_bytes": 568919228
+    },
+    {
+      "partition": "001_C",
+      "records": 1825675,
+      "with_abstracts": 824568,
+      "english_abstract_entries": 183675,
+      "normalized_bytes": 687299973
+    },
+    {
+      "partition": "001_D",
+      "records": 802269,
+      "with_abstracts": 154578,
+      "english_abstract_entries": 79994,
+      "normalized_bytes": 171891268
+    },
+    {
+      "partition": "002_A",
+      "records": 1690088,
+      "with_abstracts": 1104679,
+      "english_abstract_entries": 1079639,
+      "normalized_bytes": 755740600
+    },
+    {
+      "partition": "002_B",
+      "records": 1500069,
+      "with_abstracts": 849445,
+      "english_abstract_entries": 837907,
+      "normalized_bytes": 710579095
+    },
+    {
+      "partition": "002_C",
+      "records": 2018710,
+      "with_abstracts": 1232879,
+      "english_abstract_entries": 1055419,
+      "normalized_bytes": 813296223
+    },
+    {
+      "partition": "002_D",
+      "records": 983019,
+      "with_abstracts": 670018,
+      "english_abstract_entries": 667525,
+      "normalized_bytes": 414018354
+    },
+    {
+      "partition": "003_A",
+      "records": 1814650,
+      "with_abstracts": 1464155,
+      "english_abstract_entries": 1457550,
+      "normalized_bytes": 783419775
+    },
+    {
+      "partition": "026_C",
+      "records": 24605,
+      "with_abstracts": 24319,
+      "english_abstract_entries": 24319,
+      "normalized_bytes": 24055420
+    },
+    {
+      "partition": "031_E",
+      "records": 22605,
+      "with_abstracts": 22604,
+      "english_abstract_entries": 22604,
+      "normalized_bytes": 15369722
+    }
+  ],
+  "partition_count": 11,
+  "totals": {
+    "repeated_publication_occurrences": 3239,
+    "input_records": 14414568,
+    "with_titles": 13815834,
+    "with_abstracts": 7263600,
+    "with_citations": 1370231,
+    "missing_publication_date": 276367,
+    "with_family": 14394086,
+    "publications": 14414568,
+    "texts": 24600699,
+    "citations": 5867010,
+    "distinct_publication_ids": 14411329
+  },
+  "text_languages": {
+    "titles:en": 10506008,
+    "abstracts:en": 6131958,
+    "titles:fr": 2991504,
+    "titles:es": 245953,
+    "abstracts:es": 184581,
+    "titles:de": 1620257,
+    "abstracts:de": 80308,
+    "titles:pt": 1081633,
+    "abstracts:el": 1,
+    "titles:bs": 215,
+    "titles:nl": 36410,
+    "titles:et": 1,
+    "titles:fi": 1,
+    "abstracts:fr": 623622,
+    "abstracts:nl": 21894,
+    "titles:bg": 39014,
+    "abstracts:bg": 25525,
+    "abstracts:pt": 669831,
+    "titles:ru": 2,
+    "titles:it": 11504,
+    "abstracts:it": 1415,
+    "titles:zh": 164533,
+    "abstracts:zh": 164529
+  },
+  "normalized_bytes": 5638472306,
+  "resource_snapshot": {
+    "scratch_reported": "56G/250G",
+    "files_reported": "6.7K/500K",
+    "cpu_bu_remaining": 59996,
+    "gpu_bu_remaining": 9829,
+    "storage_bu_remaining": 29998
+  },
+  "note": "Local manifest inventory and file size checks; no independent global deduplication or fresh backup verification."
+}
