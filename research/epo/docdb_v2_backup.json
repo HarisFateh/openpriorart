@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-03",
+  "bucket_objects": 52,
+  "bucket_bytes": 1473461121,
+  "verification": "rclone check --one-way --download",
+  "paths": [
+    {
+      "path": "processed/docdb_v2/backfile/2026-08/001_A",
+      "matching": 4,
+      "differences": 0
+    },
+    {
+      "path": "processed/docdb_v2/backfile/2026-08/031_E",
+      "matching": 4,
+      "differences": 0
+    },
+    {
+      "path": "processed/docdb_v2/backfile/2026-08/026_C",
+      "matching": 4,
+      "differences": 0
+    },
+    {
+      "path": "manifests/docdb",
+      "matching": 2,
+      "differences": 0
+    }
+  ],
+  "notes": "All three v2 partitions and two manifest files backed up. Independent relational validation performed on 001_A only; raw archives not backed up by this check."
+}
