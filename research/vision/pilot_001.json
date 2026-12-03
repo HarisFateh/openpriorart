@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-03",
+  "job": 3695116,
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "image_kind": "synthetic_diagram",
+  "image_sha256": "5f261df98c92aa6bf138360a311c52bde2b6bea674ee1bbb89906df7ed96979c",
+  "generated_tokens": 225,
+  "generation_seconds": 26.819805211853236,
+  "peak_gpu_memory_gib": 15.649126529693604,
+  "encoding_seconds": 3.017330736387521,
+  "search_seconds": 0.0409381240606308,
+  "vectors": 770249,
+  "description": "Control system featuring a sensor, a controller, a motor, and a feedback sensor. The sensor inputs data to the controller, which then directs the motor. The feedback sensor provides real-time data back to the controller.",
+  "description_note": "Final search-description subsection quoted; full generated response was used for retrieval.",
+  "hits": [
+    {
+      "publication_id": "AU2011218127B2",
+      "family_id": "44368875",
+      "score": 0.9468086361885071
+    },
+    {
+      "publication_id": "AU2013368280B2",
+      "family_id": "51015723",
+      "score": 0.9442640542984009
+    },
+    {
+      "publication_id": "US2013078021A1",
+      "family_id": "47911455",
+      "score": 0.9429523944854736
+    },
+    {
+      "publication_id": "US8646551B2",
+      "family_id": "37763781",
+      "score": 0.942058265209198
+    },
+    {
+      "publication_id": "AU2019233820B2",
+      "family_id": "61972805",
+      "score": 0.9410296678543091
+    }
+  ],
+  "limitations": "Synthetic diagram; four labels identified, feedback path misinterpreted as direct to controller. Five distinct family IDs. No independent relevance labels or direct visual search. Timings exclude loading and preprocessing."
+}

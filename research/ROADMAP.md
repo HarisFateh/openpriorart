@@ -65,3 +65,5 @@ Large DOCDB exact search passed on 770,249 vectors (job 3694483), sampled normal
 Large DOCDB abstract index backed up to Allas, 3.152 GiB, three matching files, zero differences via download verification. [Backup report](epo/docdb_index_backup.json). IVF FP16 scalar quantization benchmark prepared against existing exact index; synthetic vector mixtures test ANN fidelity, not relevance. Execution pending.
 
 Vision Qwen2.5-VL-7B pinned snapshot downloaded (15 files; reported Apache 2.0). Local image-to-text-to-DOCDB retrieval baseline prepared with invented diagram, saved image/description/results, optional family grouping. Execution pending; no direct visual similarity or relevance claims.
+
+Vision V1 end-to-end pilot passed (job 3695116): 225 generated tokens in 26.82 s, five distinct DOCDB families retrieved from 770,249 vectors. Four component labels identified but exact feedback connection misinterpreted. [Results](vision/pilot_001.json). Bounded XML/image-reference audit prepared for actual patent drawings; execution pending.
