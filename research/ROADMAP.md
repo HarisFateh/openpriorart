@@ -1,0 +1,19 @@
+# OpenPriorArt research and infrastructure roadmap
+
+## Verified as of 3 December 2026
+
+- DAPFAM exploratory benchmark: 45,336 families, 1,247 queries; best nDCG@100 0.346124.
+- EP week 49: 6,697 publication records; 4,987 searchable with English abstract or claims.
+- Three document-view indexes and persistent HTTP search verified on Roihu.
+- Allas database/index backups verified. Controlled latency benchmark deferred.
+- LUMI access reported by project owner; allocation and software environment not yet verified.
+
+## Next steps
+
+1. Claim passage retrieval pilot on Roihu: retain claim identity and token offsets; compare against document-level search without overwriting existing indexes.
+2. Historical EP and worldwide DOCDB ingestion: obtain authoritative delivery manifests, schema samples and access terms; sequential staging, checksums and restartable processing.
+3. LUMI portability: verify project allocation, use ROCm-compatible PyTorch, run small synthetic numerical smoke test. Verify data eligibility before transfer (especially personal data).
+4. Research: passage retrieval on benchmark, patent-specific supervised ranking with temporal/family separation, multilingual evaluation, graph retrieval. Keep a held-out evaluation independent of tuning.
+5. Product: private research UI and evidence comparison; commercial hosting must use resources permitted for that purpose.
+
+The new claim passage scripts are experimental and have not yet been run on Roihu. They do not prove claim-level relevance or novelty. No private data or credentials are committed.
