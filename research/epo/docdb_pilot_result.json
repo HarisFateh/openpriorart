@@ -1,0 +1,34 @@
+{
+  "experiment": "DATA-003",
+  "job": 3689460,
+  "source": "docdb_xml_bck_202634_031_E.zip",
+  "sha256": "11f1189d29d8bbf8fe3823994c451091a2b0d13a09c37a771fa564897daf243b",
+  "expected": 22605,
+  "counts": {
+    "input_records": 22605,
+    "with_titles": 22604,
+    "with_abstracts": 22604,
+    "with_citations": 19814,
+    "missing_publication_date": 1,
+    "with_family": 22604,
+    "publications": 22605,
+    "texts": 45208,
+    "citations": 163380
+  },
+  "kinds": {
+    "A1": 22581,
+    "A2": 11,
+    "A9": 13
+  },
+  "text_languages": {
+    "titles:en": 22604,
+    "abstracts:en": 22604
+  },
+  "seconds": 18.908896691631526,
+  "file_bytes": {
+    "texts.parquet": 5510223,
+    "publications.parquet": 4713325,
+    "citations.parquet": 2620984
+  },
+  "notes": "Counts match source statistics; not field-level validation. NPL citation text omitted, structured party names omitted; no update semantics or schema validation."
+}
