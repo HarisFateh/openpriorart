@@ -32,4 +32,10 @@ GPU job 3678916 built 11,897 embeddings across three views in 99.77 seconds (sum
 
 Slurm 3679503: health endpoint and two search requests passed. First multi-view request 2.818651 s; subsequent claims request 0.204681 s. Both returned five results. Modes and warm-up differ, so these are not comparable controlled latency measurements. [Measured HTTP smoke report](http_smoke_2026_W49.json). The server was stopped after testing. Browser rendering and public access have not been tested.
 
-Next: run the optional repeated warm-query benchmark (`scripts/benchmark_ep_http.py`) and prioritize worldwide corpus acquisition. The server is not a public deployment. No family-level deduplication. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.
+## Controlled warm-query benchmark
+
+Slurm 3679846: 60 measured sequential requests after four warm-ups; four allocated CPU cores, OMP and MKL threads set to four. Multi-view median server latency 71.36 ms, nearest-rank P95 79.61 ms, HTTP round-trip median 72.32 ms. Fifteen requests per mode; P95 equals maximum. [Aggregate measurements](http_benchmark_W49_summary.json).
+
+![Warm query latency](figures/http-latency.svg)
+
+Next: prioritize claim passage retrieval and worldwide corpus acquisition. The server is not a public deployment. No family-level deduplication. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.

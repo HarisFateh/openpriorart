@@ -88,7 +88,8 @@ All eight translations returned the intended synthetic document at rank one. Thi
 - [x] Real EPO semantic search execution test (three qualitative queries)
 - [x] Database and index backup content verification
 - [x] Persistent search engine and HTTP endpoint smoke test
-- [ ] Browser rendering/access test and controlled latency benchmark
+- [x] Controlled warm-query latency benchmark (60 sequential requests)
+- [ ] Browser rendering/access test
 - [ ] Reusable OPS client and bulk ingestion at scale
 - [ ] Search API and user interface
 

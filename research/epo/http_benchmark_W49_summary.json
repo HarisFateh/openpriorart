@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-03",
+  "job": 3679846,
+  "allocated_cpu_cores": 4,
+  "allocated_memory_gib": 8,
+  "omp_num_threads": 4,
+  "mkl_num_threads": 4,
+  "source": "2026-W49",
+  "repeats": 5,
+  "warmup_requests": 4,
+  "measured_requests": 60,
+  "seed": 42,
+  "summary": {
+    "abstract": {
+      "requests": 15,
+      "server_seconds": {
+        "median": 0.07002818258479238,
+        "min": 0.06329935835674405,
+        "max": 0.07242475217208266,
+        "p95_nearest_rank": 0.07242475217208266
+      },
+      "roundtrip_seconds": {
+        "median": 0.07094619702547789,
+        "min": 0.06422848114743829,
+        "max": 0.07333101611584425,
+        "p95_nearest_rank": 0.07333101611584425
+      }
+    },
+    "claims": {
+      "requests": 15,
+      "server_seconds": {
+        "median": 0.06992264278233051,
+        "min": 0.0632402771152556,
+        "max": 0.0724964733235538,
+        "p95_nearest_rank": 0.0724964733235538
+      },
+      "roundtrip_seconds": {
+        "median": 0.0708445468917489,
+        "min": 0.06414418993517756,
+        "max": 0.0734194265678525,
+        "p95_nearest_rank": 0.0734194265678525
+      }
+    },
+    "combined": {
+      "requests": 15,
+      "server_seconds": {
+        "median": 0.07019449397921562,
+        "min": 0.0630811769515276,
+        "max": 0.08364565717056394,
+        "p95_nearest_rank": 0.08364565717056394
+      },
+      "roundtrip_seconds": {
+        "median": 0.07110932702198625,
+        "min": 0.06399252871051431,
+        "max": 0.08456928003579378,
+        "p95_nearest_rank": 0.08456928003579378
+      }
+    },
+    "multi": {
+      "requests": 15,
+      "server_seconds": {
+        "median": 0.07135784905403852,
+        "min": 0.06415619002655149,
+        "max": 0.07960831094533205,
+        "p95_nearest_rank": 0.07960831094533205
+      },
+      "roundtrip_seconds": {
+        "median": 0.07232485199347138,
+        "min": 0.06509507400915027,
+        "max": 0.0805904152803123,
+        "p95_nearest_rank": 0.0805904152803123
+      }
+    }
+  },
+  "limitations": "Aggregate terminal summary only; raw samples not supplied. Sequential loopback requests, 15 per mode; nearest-rank p95 equals max. No concurrent or remote latency measurement."
+}

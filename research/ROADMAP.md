@@ -5,7 +5,7 @@
 - DAPFAM exploratory benchmark: 45,336 families, 1,247 queries; best nDCG@100 0.346124.
 - EP week 49: 6,697 publication records; 4,987 searchable with English abstract or claims.
 - Three document-view indexes and persistent HTTP search verified on Roihu.
-- Allas database/index backups verified. Controlled latency benchmark deferred.
+- Allas database/index backups verified. Controlled warm-query benchmark passed: multi-view median server latency 71.36 ms on the small EP corpus.
 - LUMI access reported by project owner; allocation and software environment not yet verified.
 
 ## Next steps
