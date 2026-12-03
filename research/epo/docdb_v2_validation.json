@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-03",
+  "schema_version": 2,
+  "validation": {
+    "job": 3692174,
+    "partition": "001_A",
+    "publication_rows": 2223256,
+    "unique_record_ids": 2223256,
+    "duplicate_record_ids": 0,
+    "texts": {
+      "rows": 2440559,
+      "orphan_records": 0
+    },
+    "citations": {
+      "rows": 715794,
+      "orphan_records": 0
+    },
+    "original_collision": [
+      {
+        "record_id": "1b0a387134072c8989bb85548812f4dbe8695439b064a7a8be395e50fd818b00",
+        "publication_id": "AT13317U8",
+        "doc_id": "414159852",
+        "publication_date": "20131215"
+      },
+      {
+        "record_id": "57ed1b9dedbce85bcd795859f535cb8c493bb11804da4178ab85cf7734b7eaff",
+        "publication_id": "AT13317U8",
+        "doc_id": "414321975",
+        "publication_date": "20140115"
+      }
+    ],
+    "status": "passed"
+  },
+  "backup": {
+    "partition": "001_A",
+    "verified_files": 4,
+    "differences": 0,
+    "bucket_objects": 42,
+    "bucket_bytes": 1433942993
+  },
+  "smaller_partitions": [
+    {
+      "part": "031_E",
+      "publications": 22605,
+      "texts": 45208,
+      "citations": 163380,
+      "seconds": 17.623976199887693,
+      "file_bytes": {
+        "texts": 6353504,
+        "publications": 5609350,
+        "citations": 3406868
+      }
+    },
+    {
+      "part": "026_C",
+      "publications": 24605,
+      "texts": 48638,
+      "citations": 837465,
+      "seconds": 31.846007705200464,
+      "file_bytes": {
+        "texts": 6663342,
+        "publications": 6316161,
+        "citations": 11075917
+      }
+    }
+  ],
+  "notes": "Smaller v2 manifests match prior v1 counts. Independent relationship checks and backups for smaller v2 partitions pending. No cross-partition canonical deduplication."
+}
