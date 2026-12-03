@@ -32,6 +32,14 @@ PaECTER leads; equal-weight fusion did not improve nDCG@100. The candidate union
 
 PaECTER at depth 500 covers 61.92% with 500 candidates versus 55.46% for the three-source union at depth 200 (467 candidates). Equal-depth allocation is not necessarily efficient. [All 36 aggregate measurements](candidate_depth_results.csv) (rounded to six decimal places from the terminal report).
 
+## Neural reranking pilot (EXP-006)
+
+50 seeded queries; asymmetric candidate depths 500/100/100. BGE-Reranker-v2-M3 scored 29,228 pairs in 243.42 s (120.07 pairs/s), mean 584.56 candidates, peak allocated GPU memory 2.84 GiB. Union coverage 61.69%.
+
+![Reranking pilot](figures/reranking.svg)
+
+PaECTER remains strongest on overall nDCG@100 (0.311509); cross-encoder alone 0.215315; combined RRF 0.299632. Combined OUT Recall@100 rises from 0.080742 to 0.137449, but this small exploratory sample does not establish significance. Do not compare pilot averages directly to full-corpus query averages. [Pilot results](reranking_pilot.csv) · [Compute and protocol](reranking_pilot.json).
+
 ## Computational performance
 
 ![Encoding throughput](figures/throughput.svg)
@@ -51,7 +59,8 @@ All eight translations returned the intended synthetic document at rank one. Thi
 - [x] BM25 and equal-weight fusion evaluation
 - [x] Candidate union coverage measured
 - [x] Deeper candidate retrieval
-- [ ] Cross-encoder reranking
+- [x] Cross-encoder pilot (negative overall result)
+- [ ] Patent-specific reranking evaluation
 - [ ] Independent held-out evaluation
 - [ ] Claim and passage retrieval
 - [ ] Temporal examiner-citation benchmark

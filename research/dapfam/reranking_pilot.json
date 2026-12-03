@@ -1,0 +1,19 @@
+{
+  "query_count": 50,
+  "seed": 42,
+  "depths": [
+    500,
+    100,
+    100
+  ],
+  "batch_size": 32,
+  "max_length": 512,
+  "mean_candidates": 584.56,
+  "union_coverage": 0.6169473684210526,
+  "pairs": 29228,
+  "seconds": 243.4192498838529,
+  "pairs_per_second": 120.07267302789772,
+  "peak_gpu_memory_gib": 2.8419852256774902,
+  "model": "BAAI/bge-reranker-v2-m3",
+  "snapshot": "not reported"
+}
