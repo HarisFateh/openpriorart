@@ -22,20 +22,23 @@ def main():
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--view", choices=["title_abstract", "title_claims", "title_abstract_claims"], default="title_abstract")
+    parser.add_argument("--precision", choices=["float32", "bfloat16"], default="float32")
     args = parser.parse_args()
     if args.batch_size < 1 or args.limit < 0:
         parser.error("batch size must be positive and limit nonnegative")
     root = Path(os.environ["OPA_ROOT"])
     model_id, revision, pooling = MODELS[args.model]
     suffix = "" if args.view == "title_abstract" else "_" + args.view
+    if args.precision != "float32":
+        suffix += "_" + args.precision
     output = root / "embeddings/dapfam" / (args.model + suffix + (f"_pilot_{args.limit}" if args.limit else ""))
-    output.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=False)
     tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision, local_files_only=True)
-    model = AutoModel.from_pretrained(model_id, revision=revision, local_files_only=True).to("cuda").eval()
+    model = AutoModel.from_pretrained(model_id, revision=revision, local_files_only=True).to(device="cuda", dtype=getattr(torch, args.precision)).eval()
     torch.cuda.reset_peak_memory_stats()
     report = {"model": model_id, "revision": revision, "pooling": pooling,
               "batch_size": args.batch_size, "max_length": 512, "pilot": bool(args.limit),
-              "precision": "float32", "text_view": args.view, "torch_version": torch.__version__}
+              "precision": args.precision, "text_view": args.view, "torch_version": torch.__version__}
     for label, key in [("corpus", "relevant_id"), ("queries", "query_id")]:
         fields = {"title_abstract": ["title_en", "abstract_en"],
                   "title_claims": ["title_en", "claims_text"],
@@ -52,7 +55,7 @@ def main():
             inputs = tokenizer(texts[i:i+args.batch_size], padding=True, truncation=True,
                                max_length=512, return_tensors="pt").to("cuda")
             with torch.inference_mode():
-                hidden = model(**inputs).last_hidden_state
+                hidden = model(**inputs).last_hidden_state.float()
                 if pooling == "mean":
                     mask = inputs.attention_mask.unsqueeze(-1)
                     value = (hidden * mask).sum(1) / mask.sum(1).clamp(min=1)

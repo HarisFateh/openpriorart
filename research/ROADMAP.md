@@ -39,3 +39,5 @@ DOCDB schema v2 international archive 001_A completed, job 3691525: 2,223,256 so
 All three DOCDB schema v2 partitions completed (2,270,466 source records, 2,534,405 text rows, 1,716,639 citation rows). International partition independently validated: unique record IDs, zero orphan children, original collision preserved; Allas backup four matching files. [Validation report](epo/docdb_v2_validation.json). All three v2 backups and both acquisition manifests content-verified (14 files, zero differences). [Backup report](epo/docdb_v2_backup.json). Smaller v2 independent relational validation pending; no canonical deduplication.
 
 Roihu resource snapshot: 21G/250G scratch, reported remaining CPU 59,998 BU, GPU 9,835 BU, storage 29,998 BU. Bounded DOCDB batch acquisition script implemented (max five new archives per invocation, no deletion); network, compute-node Allas connectivity and restart behavior require real execution validation.
+
+Parallel experiments prepared: DAPFAM PaECTER BF16 combined-view encoding with FP32 retrieval comparison, and LUMI two-device synthetic DDP training. Both require execution validation; no patent data transfer to LUMI.
