@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "verification": "rclone check --one-way --download",
+  "partitions": [
+    {
+      "path": "indexes/epo/2026-W49-claim-passages",
+      "files_verified": 3,
+      "differences": 0,
+      "transferred_mib": 260.396,
+      "upload_seconds": 3.2
+    },
+    {
+      "path": "processed/epo/weekly/2026-W49",
+      "files_verified": 8,
+      "differences": 0,
+      "transferred_mib": 182.556,
+      "upload_seconds": 0.9
+    }
+  ],
+  "bucket_objects": 34,
+  "bucket_bytes": 718834736,
+  "notes": "Raw source archives not covered. One-way verification confirms matching local files; does not establish absence of extra remote objects."
+}

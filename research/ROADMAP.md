@@ -21,3 +21,5 @@ The claim passage index builder and first passage search ran successfully on Roi
 DOCDB pilot: first US backfile partition downloaded and outer CRC passed; source reports 22,605 records. Streaming parser and Parquet pilot executed successfully (22,605 publications, 45,208 text rows, 163,380 citation rows, 18.91 s); source coverage counts matched. [Measured report](epo/docdb_pilot_result.json). Field-level validation and cross-authority testing remain pending. Front-file update semantics not implemented.
 
 DOCDB pilot normalized partition backed up to Allas: four files content-verified, zero differences. [Backup report](epo/docdb_pilot_backup.json).
+
+EP week 49 claim passage index and automated normalized weekly partition backed up to Allas: 11 files content-verified, zero differences. Total bucket 34 objects, 718,834,736 bytes. [Backup report](epo/ep_week49_extended_backup.json). Raw archive backup not verified.
