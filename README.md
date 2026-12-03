@@ -34,7 +34,8 @@ not a directly comparable commercial or official benchmark.
 
 * Authenticated EPO OPS v3.2 connectivity verified in a standalone smoke test.
   First complete public EP weekly archive processed: 6,697 publications, zero reported parsing errors; ZIP and GZIP integrity checks passed.
-  [EPO ingestion pilot results](research/epo/README.md). Reusable API integration and
+  Normalized database: 6,697 publications, 131,977 claim rows and 21,519 citation rows.
+  [EPO ingestion results](research/epo/README.md). Reusable API integration and
   full-week acquisition at scale remain under development.
 
 ## Planned

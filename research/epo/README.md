@@ -14,4 +14,10 @@
 
 6,697 publications, 4,896 with claims, 1,416 search reports, 5,506 search-report citation records. 72.4 seconds, zero reported parse errors. Outer ZIP CRC and processed GZIP integrity tests passed. Approximate 9,061 MiB raw to 82 MiB structured text (~99.1% reduction); images/PDFs are not retained in the text output. See [full measured report and SHA-256](full_2026_W49.json). This supersedes the pilot's pending archive integrity status. No assertion of unique patent families or complete semantic extraction.
 
-Next: normalize document and citation tables; build a local retrieval prototype. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.
+## Normalized database
+
+Slurm 3678670: 6,697 input and publication rows, 20,091 language text rows, 131,977 claim rows and 21,519 citation rows. Four Parquet files total 106,012,186 bytes. All three languages have 6,697 rows, but a row can contain only a title. See [manifest](normalized_2026_W49.json).
+
+![Normalized storage](figures/normalized-storage.svg)
+
+Next: run `scripts/search_ep.py` to build three English PaECTER indexes with technical-text presence filters and test RRF search. New search code not yet execution-tested; no legal or family-level deduplication. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.

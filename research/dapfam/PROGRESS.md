@@ -84,6 +84,8 @@ All eight translations returned the intended synthetic document at rank one. Thi
 - [x] Authenticated EPO OPS connectivity smoke test (HTTP 200 for authentication and bibliography)
 - [x] First EPO bulk archive downloaded and 100-record pilot parsed; [ingestion results](../epo/README.md)
 - [x] Object storage round-trip checksum test
+- [x] Complete weekly EPO parse and normalized Parquet database
+- [ ] Real EPO semantic search execution test
 - [ ] Reusable OPS client and bulk ingestion at scale
 - [ ] Search API and user interface
 

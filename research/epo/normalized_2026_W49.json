@@ -1,0 +1,28 @@
+{
+  "source": "2026-W49.jsonl.gz",
+  "job": 3678670,
+  "counts": {
+    "input_records": 6697,
+    "patents": 6697,
+    "texts": 20091,
+    "claims": 131977,
+    "citations": 21519
+  },
+  "text_rows_by_language": {
+    "de": 6697,
+    "en": 6697,
+    "fr": 6697
+  },
+  "file_bytes": {
+    "patents.parquet": 862904,
+    "texts.parquet": 90155305,
+    "claims.parquet": 13784370,
+    "citations.parquet": 1209607
+  },
+  "notes": [
+    "Publication IDs, not family IDs",
+    "Claim independence is heuristic",
+    "Description language inferred from document language",
+    "Party names omitted from normalized tables; source JSONL unchanged"
+  ]
+}
