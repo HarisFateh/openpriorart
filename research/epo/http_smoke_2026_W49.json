@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "job": 3679503,
+  "allocated_cpu_cores": 4,
+  "health": {
+    "status": "ready",
+    "source": "2026-W49"
+  },
+  "query": "Solid state lithium battery using a ceramic electrolyte",
+  "requests": [
+    {
+      "mode": "multi",
+      "elapsed_seconds": 2.818650912027806,
+      "ids": [
+        "EP4848391A1",
+        "EP4848362A1",
+        "EP4848373A1",
+        "EP4848365A1",
+        "EP4848394A1"
+      ]
+    },
+    {
+      "mode": "claims",
+      "elapsed_seconds": 0.20468142069876194,
+      "ids": [
+        "EP4848391A1",
+        "EP4079692B1",
+        "EP3837730B1",
+        "EP4848362A1",
+        "EP4848373A1"
+      ]
+    }
+  ],
+  "server_stopped": true,
+  "limitations": "Two sequential server-side measurements, different modes and possible warm-up effects. No controlled latency benchmark, browser rendering test or public deployment."
+}

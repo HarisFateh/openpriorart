@@ -87,7 +87,8 @@ All eight translations returned the intended synthetic document at rank one. Thi
 - [x] Complete weekly EPO parse and normalized Parquet database
 - [x] Real EPO semantic search execution test (three qualitative queries)
 - [x] Database and index backup content verification
-- [ ] Persistent search and local web interface execution test
+- [x] Persistent search engine and HTTP endpoint smoke test
+- [ ] Browser rendering/access test and controlled latency benchmark
 - [ ] Reusable OPS client and bulk ingestion at scale
 - [ ] Search API and user interface
 
