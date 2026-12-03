@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-03",
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "license_reported": "apache-2.0",
+  "files": 15,
+  "download_gb": 14.3,
+  "reconstructed_gb": 16.6,
+  "cache_size_reported": "16G",
+  "hf_cache": "23G",
+  "scratch_used": "47G",
+  "scratch_quota": "250G",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.16.1",
+  "pillow": "12.3.0",
+  "status": "downloaded"
+}

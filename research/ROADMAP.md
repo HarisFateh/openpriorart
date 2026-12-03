@@ -63,3 +63,5 @@ DOCDB 001_C completed and backed up; 001_D normalized but zero-citation count ca
 Large DOCDB exact search passed on 770,249 vectors (job 3694483), sampled normalization and row mapping checks passed. Three warm queries averaged 0.241 s encoding plus search. Qualitative results show application/grant duplication and partial technical feature matches. [Results](epo/docdb_search_3694483.json). Added optional source-family grouping and warm-up; execution pending. No new vectors required.
 
 Large DOCDB abstract index backed up to Allas, 3.152 GiB, three matching files, zero differences via download verification. [Backup report](epo/docdb_index_backup.json). IVF FP16 scalar quantization benchmark prepared against existing exact index; synthetic vector mixtures test ANN fidelity, not relevance. Execution pending.
+
+Vision Qwen2.5-VL-7B pinned snapshot downloaded (15 files; reported Apache 2.0). Local image-to-text-to-DOCDB retrieval baseline prepared with invented diagram, saved image/description/results, optional family grouping. Execution pending; no direct visual similarity or relevance claims.
