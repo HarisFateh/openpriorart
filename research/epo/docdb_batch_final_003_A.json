@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-03",
+  "batch_new_partitions_completed": 5,
+  "final_partition": {
+    "source": "docdb_xml_bck_202634_003_A.zip",
+    "sha256": "f832c5188793886fab4d363cf5cfe1b9e7fe5a5263aed6177403cbd758b19760",
+    "expected": 1814650,
+    "counts": {
+      "publications": 1814650,
+      "texts": 3193801,
+      "citations": 1920701,
+      "repeated_publication_occurrences": 0,
+      "input_records": 1814650,
+      "with_titles": 1729639,
+      "with_abstracts": 1464155,
+      "with_citations": 420401,
+      "missing_publication_date": 0,
+      "with_family": 1814650,
+      "distinct_publication_ids": 1814650
+    },
+    "kinds": {
+      "A": 1164949,
+      "B": 649675,
+      "B8": 12,
+      "B9": 12,
+      "A8": 2
+    },
+    "text_languages": {
+      "titles:en": 1723035,
+      "abstracts:en": 1457550,
+      "titles:zh": 6608,
+      "abstracts:zh": 6608
+    },
+    "seconds": 774.8668246171437,
+    "file_bytes": {
+      "texts.parquet": 427828312,
+      "publications.parquet": 298898295,
+      "citations.parquet": 56693168
+    },
+    "validation": "passed",
+    "backup": {
+      "matching_files": 4,
+      "differences": 0,
+      "verified_at": "2026-12-03T23:02:50"
+    }
+  },
+  "limitations": "Only final partition manifest and batch completion supplied; exact aggregate counts of all five new partitions pending inventory."
+}

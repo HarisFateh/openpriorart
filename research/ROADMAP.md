@@ -75,3 +75,5 @@ EP drawing extraction pilot completed: 58 XML-linked drawings from nine publicat
 DINOv2 pilot passed: 58 vectors, 768 dimensions, nine publication IDs joined; half-resolution Hit@1 1.0, rotation 10 degrees Hit@1 0.862069; both Hit@5 1.0. [Results](vision/direct_visual_pilot.json). Added extraction offset, streaming image batches, bounded transformation tests and publication-grouped arbitrary-image query CLI. Expanded corpus and query execution pending.
 
 Cross-publication visual query passed (job 3696065): source publication excluded, five distinct publications retrieved, 0.43776 s encoding and 0.00214 s search. [Results](vision/cross_publication_search.json). Local text/metadata inspection helper added; family membership and relevance remain unverified.
+
+Next bounded acquisition batch reported five new partitions completed; final 003_A validated and backed up (1,814,650 records, 1,457,550 English abstract entries, 1,920,701 citations). [Report](epo/docdb_batch_final_003_A.json). Added read-only local manifest inventory; aggregate counts pending. Next: separate PaECTER shard for 003_A and multi-shard retrieval.
