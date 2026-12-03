@@ -19,3 +19,5 @@
 The claim passage index builder and first passage search ran successfully on Roihu; relevance evaluation remains pending. Automated week 49 ingestion and restart skip verified. Explicit multi-feature similarity baseline executed on two queries; qualitative false evidence matches demonstrate need for independent evidence verification. They do not prove claim-level relevance or novelty. No private data or credentials are committed.
 
 DOCDB pilot: first US backfile partition downloaded and outer CRC passed; source reports 22,605 records. Streaming parser and Parquet pilot executed successfully (22,605 publications, 45,208 text rows, 163,380 citation rows, 18.91 s); source coverage counts matched. [Measured report](epo/docdb_pilot_result.json). Field-level validation and cross-authority testing remain pending. Front-file update semantics not implemented.
+
+DOCDB pilot normalized partition backed up to Allas: four files content-verified, zero differences. [Backup report](epo/docdb_pilot_backup.json).

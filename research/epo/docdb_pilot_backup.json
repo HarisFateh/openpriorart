@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-03",
+  "partition": "2026-08/031_E",
+  "files_uploaded": 4,
+  "files_content_verified": 4,
+  "differences": 0,
+  "upload_elapsed_seconds": 0.3,
+  "bucket_objects": 23,
+  "bucket_bytes": 254366495,
+  "notes": "Normalized DOCDB partition only; raw archive and newer EP backups not verified by this run."
+}
