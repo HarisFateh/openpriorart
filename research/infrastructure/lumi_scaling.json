@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-03",
+  "job": 24246750,
+  "device": "AMD Instinct MI250X",
+  "model": "random BERT-large configuration",
+  "parameters": 335141888,
+  "config": {
+    "vocab_size": 30522,
+    "hidden_size": 1024,
+    "num_hidden_layers": 24,
+    "num_attention_heads": 16,
+    "intermediate_size": 4096,
+    "max_position_embeddings": 512
+  },
+  "warmups": 3,
+  "iterations": 10,
+  "results": [
+    {
+      "precision": "FP32",
+      "batch_size": 8,
+      "sequence_length": 512,
+      "seconds": 1.009588445071131,
+      "sequences_per_second": 79.24020960279866,
+      "peak_gpu_memory_gib": 1.5110435485839844,
+      "finite_outputs": true
+    },
+    {
+      "precision": "FP32",
+      "batch_size": 16,
+      "sequence_length": 512,
+      "seconds": 1.8753290069289505,
+      "sequences_per_second": 85.31836248937294,
+      "peak_gpu_memory_gib": 1.6986045837402344,
+      "finite_outputs": true
+    },
+    {
+      "precision": "FP32",
+      "batch_size": 32,
+      "sequence_length": 512,
+      "seconds": 3.767198364948854,
+      "sequences_per_second": 84.94376164987122,
+      "peak_gpu_memory_gib": 2.0737266540527344,
+      "finite_outputs": true
+    },
+    {
+      "precision": "FP32",
+      "batch_size": 64,
+      "sequence_length": 512,
+      "seconds": 7.495329490164295,
+      "sequences_per_second": 85.38650646910673,
+      "peak_gpu_memory_gib": 2.8239707946777344,
+      "finite_outputs": true
+    },
+    {
+      "precision": "FP32",
+      "batch_size": 128,
+      "sequence_length": 512,
+      "seconds": 14.977251932024956,
+      "sequences_per_second": 85.46294111959571,
+      "peak_gpu_memory_gib": 4.324459075927734,
+      "finite_outputs": true
+    },
+    {
+      "precision": "FP16",
+      "batch_size": 8,
+      "sequence_length": 512,
+      "seconds": 0.3636260610073805,
+      "sequences_per_second": 220.00623326713716,
+      "peak_gpu_memory_gib": 0.7926654815673828,
+      "finite_outputs": true
+    },
+    {
+      "precision": "FP16",
+      "batch_size": 16,
+      "sequence_length": 512,
+      "seconds": 0.6840551879722625,
+      "sequences_per_second": 233.8992566875873,
+      "peak_gpu_memory_gib": 0.8864765167236328,
+      "finite_outputs": true
+    },
+    {
+      "precision": "FP16",
+      "batch_size": 32,
+      "sequence_length": 512,
+      "seconds": 1.3237285108771175,
+      "sequences_per_second": 241.74141251060942,
+      "peak_gpu_memory_gib": 1.0740985870361328,
+      "finite_outputs": true
+    },
+    {
+      "precision": "FP16",
+      "batch_size": 64,
+      "sequence_length": 512,
+      "seconds": 2.5957737939897925,
+      "sequences_per_second": 246.5546117623363,
+      "peak_gpu_memory_gib": 1.4493427276611328,
+      "finite_outputs": true
+    },
+    {
+      "precision": "FP16",
+      "batch_size": 128,
+      "sequence_length": 512,
+      "seconds": 5.126943271141499,
+      "sequences_per_second": 249.66143222314446,
+      "peak_gpu_memory_gib": 2.199831008911133,
+      "finite_outputs": true
+    },
+    {
+      "precision": "BF16",
+      "batch_size": 8,
+      "sequence_length": 512,
+      "seconds": 0.3619957361370325,
+      "sequences_per_second": 220.99707818026954,
+      "peak_gpu_memory_gib": 0.7926654815673828,
+      "finite_outputs": true
+    },
+    {
+      "precision": "BF16",
+      "batch_size": 16,
+      "sequence_length": 512,
+      "seconds": 0.6761865091975778,
+      "sequences_per_second": 236.62110649008662,
+      "peak_gpu_memory_gib": 0.8864765167236328,
+      "finite_outputs": true
+    },
+    {
+      "precision": "BF16",
+      "batch_size": 32,
+      "sequence_length": 512,
+      "seconds": 1.2981526809744537,
+      "sequences_per_second": 246.5041321332042,
+      "peak_gpu_memory_gib": 1.0740985870361328,
+      "finite_outputs": true
+    },
+    {
+      "precision": "BF16",
+      "batch_size": 64,
+      "sequence_length": 512,
+      "seconds": 2.532917171018198,
+      "sequences_per_second": 252.67308671713442,
+      "peak_gpu_memory_gib": 1.4493427276611328,
+      "finite_outputs": true
+    },
+    {
+      "precision": "BF16",
+      "batch_size": 128,
+      "sequence_length": 512,
+      "seconds": 4.995553180808201,
+      "sequences_per_second": 256.2278798106832,
+      "peak_gpu_memory_gib": 2.199831008911133,
+      "finite_outputs": true
+    }
+  ],
+  "limitations": "One device, one run per configuration, independent random weights and inputs across precisions. No accuracy or numerical equivalence test. Excludes tokenization, data transfer and model loading; allocated memory is not total device usage."
+}

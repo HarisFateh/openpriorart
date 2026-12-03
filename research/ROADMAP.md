@@ -31,3 +31,5 @@ DOCDB delivery metadata endpoint identified (product 14, delivery 3436, 170 arch
 DOCDB collision diagnosed: AT13317U8 has distinct DOCDB IDs and publication dates, with different citation counts. Schema v2 preserves source occurrences and links child tables by record_id. Rebuild all partitions into a separate v2 root; do not combine v1 and v2. Execution validation pending. US grant v1 backup verified (4 files, zero differences). [Diagnostic](epo/docdb_identity_collision.json).
 
 LUMI synthetic BERT inference passed in jobs 24240498 and 24246676 (4490.84 and 4410.93 sequences/s; different warmup counts). [Measured report](infrastructure/lumi_transformer_smoke.json). No real patent inference or training measured.
+
+LUMI large synthetic Transformer scaling: 15/15 finite-output configurations passed, job 24246750. BF16 batch 128 reached 256.23 sequences/s vs FP32 85.46; batch 64 BF16 252.67 sequences/s. [Results](infrastructure/lumi_scaling.json) and [figure](infrastructure/lumi_scaling.svg). No retrieval-quality or real-data throughput measurement.
