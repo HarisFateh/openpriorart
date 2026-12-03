@@ -17,3 +17,5 @@
 5. Product: private research UI and evidence comparison; commercial hosting must use resources permitted for that purpose.
 
 The claim passage index builder and first passage search ran successfully on Roihu; relevance evaluation remains pending. Automated week 49 ingestion and restart skip verified. Explicit multi-feature similarity baseline executed on two queries; qualitative false evidence matches demonstrate need for independent evidence verification. They do not prove claim-level relevance or novelty. No private data or credentials are committed.
+
+DOCDB pilot: first US backfile partition downloaded and outer CRC passed; source reports 22,605 records. Streaming parser and Parquet pilot implemented; execution validation pending. Front-file update semantics not implemented.

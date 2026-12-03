@@ -1,0 +1,21 @@
+{
+  "source": "docdb_xml_bck_202634_031_E.zip",
+  "url": "https://publication-bdds.apps.epo.org/bdds/bdds-bff-service/prod/api/public/products/14/delivery/3436/item/10091/download",
+  "sha256": "11f1189d29d8bbf8fe3823994c451091a2b0d13a09c37a771fa564897daf243b",
+  "outer_crc": "passed",
+  "reported_records": 22605,
+  "kinds": {
+    "A1": 22581,
+    "A2": 11,
+    "A9": 13
+  },
+  "xml_uncompressed_bytes": 347068320,
+  "schema": "2.5.9",
+  "source_reported": {
+    "titles": 22604,
+    "abstracts": 22604,
+    "cited": 19814,
+    "ipc8": 22506
+  },
+  "notes": "Counts from source CSV, not independent parser results. Raw XML contains personal names; not committed."
+}
