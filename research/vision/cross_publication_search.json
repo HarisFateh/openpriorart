@@ -1,0 +1,41 @@
+{
+  "job": 3696065,
+  "vectors": 58,
+  "excluded_publication": "EP4847641A1",
+  "source_drawing_id": "0414afa62e31d8cfcbf179b488f2768fef116ad0d2fcc3755fb85e3ef487d852",
+  "encoding_seconds": 0.4377582189626992,
+  "search_seconds": 0.002142195124179125,
+  "hits": [
+    {
+      "publication_id": "EP4847643A1",
+      "drawing_id": "6fad34b5e40540332d43089395b53b6bd36688dd12940dee0cc81014336b1042",
+      "figure": "2",
+      "cosine": 0.8999744653701782
+    },
+    {
+      "publication_id": "EP4847642A1",
+      "drawing_id": "06040abf58bee1ab5b4f4b679052c727ed506285eff4fc5d11963091cc5ccf95",
+      "figure": "1",
+      "cosine": 0.8721897602081299
+    },
+    {
+      "publication_id": "EP4848517A1",
+      "drawing_id": "dbd2c435fed68562b81d0c47cd7527fb82151a21d8d40391fcf17fab6f85d16e",
+      "figure": "17",
+      "cosine": 0.8666447401046753
+    },
+    {
+      "publication_id": "EP4847155A1",
+      "drawing_id": "0bc489af7c236f62feaa4fbbfd2530cc0a0593e40ce4537523d64fa8993fa14e",
+      "figure": "1",
+      "cosine": 0.8656916618347168
+    },
+    {
+      "publication_id": "EP4846838A1",
+      "drawing_id": "8b452d1537ce0134fedb1b6a65eb795c9a35b79df8c27b8500048f7ee7b66048",
+      "figure": "2",
+      "cosine": 0.8589625358581543
+    }
+  ],
+  "limitations": "One indexed query image, source publication excluded; nine-publication corpus, no family exclusion, no relevance labels, no initialization timing."
+}

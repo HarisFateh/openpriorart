@@ -73,3 +73,5 @@ EP XML drawing audit snippet confirms img/file within figure/drawings, distinct 
 EP drawing extraction pilot completed: 58 XML-linked drawings from nine publications across 200 sampled archives; no reported errors. [Results](vision/ep_drawing_extraction_pilot.json). DINOv2 direct visual index and transformed-instance recovery pilot prepared, including publication join and image hash checks. Execution pending; no independent relevance evaluation.
 
 DINOv2 pilot passed: 58 vectors, 768 dimensions, nine publication IDs joined; half-resolution Hit@1 1.0, rotation 10 degrees Hit@1 0.862069; both Hit@5 1.0. [Results](vision/direct_visual_pilot.json). Added extraction offset, streaming image batches, bounded transformation tests and publication-grouped arbitrary-image query CLI. Expanded corpus and query execution pending.
+
+Cross-publication visual query passed (job 3696065): source publication excluded, five distinct publications retrieved, 0.43776 s encoding and 0.00214 s search. [Results](vision/cross_publication_search.json). Local text/metadata inspection helper added; family membership and relevance remain unverified.
