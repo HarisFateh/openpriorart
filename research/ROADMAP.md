@@ -41,3 +41,5 @@ All three DOCDB schema v2 partitions completed (2,270,466 source records, 2,534,
 Roihu resource snapshot: 21G/250G scratch, reported remaining CPU 59,998 BU, GPU 9,835 BU, storage 29,998 BU. Bounded DOCDB batch acquisition script implemented (max five new archives per invocation, no deletion); network, compute-node Allas connectivity and restart behavior require real execution validation.
 
 Parallel experiments prepared: DAPFAM PaECTER BF16 combined-view encoding with FP32 retrieval comparison, and LUMI two-device synthetic DDP training. Both require execution validation; no patent data transfer to LUMI.
+
+LUMI DDP job 24247341 launched two ranks but failed with unused parameters 69/70, consistent with unused BERT pooler. Pooler disabled; synthetic loss and full parameter synchronization checks strengthened. Retest pending.

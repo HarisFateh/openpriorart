@@ -13,21 +13,26 @@ def main():
     try:
         torch.manual_seed(42)
         model = BertModel(BertConfig(vocab_size=8192, hidden_size=256,
-            num_hidden_layers=4, num_attention_heads=4, intermediate_size=1024)).cuda()
+            num_hidden_layers=4, num_attention_heads=4, intermediate_size=1024), add_pooling_layer=False).cuda()
         model = DistributedDataParallel(model, device_ids=[local])
         opt = torch.optim.AdamW(model.parameters(), lr=1e-4)
         torch.manual_seed(100 + dist.get_rank())
+        target = torch.linspace(-1, 1, 256, device="cuda")
         losses = []
+        initial = next(model.parameters()).detach().clone()
         for _ in range(10):
             tokens = torch.randint(0, 8192, (8, 128), device="cuda")
             opt.zero_grad(set_to_none=True)
             out = model(input_ids=tokens).last_hidden_state
-            loss = out[:, 0, :].float().square().mean()
+            loss = (out[:, 0, :].float() - target).square().mean()
             loss.backward()
+            assert all(p.grad is not None for p in model.parameters())
             opt.step()
             losses.append(loss.item())
         assert all(torch.isfinite(torch.tensor(losses)))
-        vector = next(model.parameters()).detach().flatten()[:4096].contiguous()
+        changed = (next(model.parameters()).detach() - initial).abs().max().item()
+        assert changed > 0
+        vector = torch.cat([p.detach().flatten() for p in model.parameters()])
         gathered = [torch.empty_like(vector) for _ in range(dist.get_world_size())]
         dist.all_gather(gathered, vector)
         delta = max((x - gathered[0]).abs().max().item() for x in gathered)
@@ -35,7 +40,7 @@ def main():
         if dist.get_rank() == 0:
             print(json.dumps({"world_size": dist.get_world_size(), "steps": 10,
                 "device": torch.cuda.get_device_name(local),
-                "rank0_losses": losses, "sample_parameter_max_difference": delta,
+                "rank0_losses": losses, "parameter_max_difference": delta, "embedding_max_update": changed,
                 "status": "passed"}, indent=2))
     finally:
         dist.destroy_process_group()

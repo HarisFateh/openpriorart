@@ -1,0 +1,13 @@
+{
+  "job": 24247341,
+  "status": "failed",
+  "world_size": 2,
+  "stage": "second forward / DDP reduction",
+  "unused_parameter_indices": [
+    69,
+    70
+  ],
+  "diagnosis": "Likely unused BERT pooler weight and bias; loss only consumes last_hidden_state.",
+  "fix": "Disable pooling layer, use nonconstant synthetic target, assert gradient presence and parameter update, compare all parameters across ranks.",
+  "retest": "pending"
+}
