@@ -1,4 +1,4 @@
-"""Reconstructed title/abstract encoder; run on GPU with cached snapshots."""
+"""Encode patent text views on GPU with cached model snapshots."""
 import argparse
 import json
 import os
@@ -21,23 +21,31 @@ def main():
     parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--view", choices=["title_abstract", "title_claims", "title_abstract_claims"], default="title_abstract")
     args = parser.parse_args()
+    if args.batch_size < 1 or args.limit < 0:
+        parser.error("batch size must be positive and limit nonnegative")
     root = Path(os.environ["OPA_ROOT"])
     model_id, revision, pooling = MODELS[args.model]
-    output = root / "embeddings/dapfam" / (args.model + (f"_pilot_{args.limit}" if args.limit else ""))
+    suffix = "" if args.view == "title_abstract" else "_" + args.view
+    output = root / "embeddings/dapfam" / (args.model + suffix + (f"_pilot_{args.limit}" if args.limit else ""))
     output.mkdir(parents=True, exist_ok=True)
     tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision, local_files_only=True)
     model = AutoModel.from_pretrained(model_id, revision=revision, local_files_only=True).to("cuda").eval()
     torch.cuda.reset_peak_memory_stats()
     report = {"model": model_id, "revision": revision, "pooling": pooling,
               "batch_size": args.batch_size, "max_length": 512, "pilot": bool(args.limit),
-              "precision": "float32", "text_view": "title_abstract", "torch_version": torch.__version__}
+              "precision": "float32", "text_view": args.view, "torch_version": torch.__version__}
     for label, key in [("corpus", "relevant_id"), ("queries", "query_id")]:
+        fields = {"title_abstract": ["title_en", "abstract_en"],
+                  "title_claims": ["title_en", "claims_text"],
+                  "title_abstract_claims": ["title_en", "abstract_en", "claims_text"]}[args.view]
         frame = pd.read_parquet(root / "data/benchmarks/dapfam" / f"{label}.parquet",
-                                columns=[key, "title_en", "abstract_en"])
+                                columns=[key] + fields)
         if args.limit:
             frame = frame.head(args.limit)
-        texts = (frame.title_en.fillna("") + " " + frame.abstract_en.fillna("")).tolist()
+        texts = frame[fields].fillna("").agg(" ".join, axis=1).tolist()
+        print(f"Encoding {label}: {len(texts)} records ({args.view})", flush=True)
         start = time.perf_counter()
         vectors = []
         for i in range(0, len(texts), args.batch_size):
@@ -51,6 +59,8 @@ def main():
                 else:
                     value = hidden[:, 0]
                 vectors.append(torch.nn.functional.normalize(value, dim=1).float().cpu().numpy())
+            if (i // args.batch_size + 1) % 128 == 0:
+                print(f"{label}: {min(i+args.batch_size,len(texts))}/{len(texts)}", flush=True)
         array = np.concatenate(vectors)
         elapsed = time.perf_counter() - start
         np.save(output / f"{label}_vectors.npy", array)
