@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-03",
+  "model": "mpi-inno-comp/paecter",
+  "revision": "8fee86cd06a47589b0e57428c48d03261fdcc0cc",
+  "files_downloaded": 11,
+  "cache_size_reported": "2.6G",
+  "weights": [
+    "model.safetensors",
+    "pytorch_model.bin"
+  ],
+  "status": "downloaded",
+  "notes": "Operator log confirms download, not successful GPU loading. No patent dataset transfer."
+}
