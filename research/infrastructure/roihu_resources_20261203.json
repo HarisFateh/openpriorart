@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-03",
+  "scratch_used_reported": "21G",
+  "scratch_limit": "250G",
+  "files_used": 981,
+  "files_limit": 500000,
+  "billing": {
+    "CPU": {
+      "budget": 60000,
+      "used": 2,
+      "remaining": 59998
+    },
+    "GPU": {
+      "budget": 10000,
+      "used": 165,
+      "remaining": 9835
+    },
+    "storage": {
+      "budget": 30000,
+      "used": 2,
+      "remaining": 29998
+    }
+  },
+  "notes": "Operator snapshot, accounting may lag."
+}
