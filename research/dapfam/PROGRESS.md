@@ -82,6 +82,8 @@ All eight translations returned the intended synthetic document at rank one. Thi
 - [ ] Claim passage retrieval
 - [ ] Temporal examiner-citation benchmark
 - [x] Authenticated EPO OPS connectivity smoke test (HTTP 200 for authentication and bibliography)
+- [x] First EPO bulk archive downloaded and 100-record pilot parsed; [ingestion results](../epo/README.md)
+- [x] Object storage round-trip checksum test
 - [ ] Reusable OPS client and bulk ingestion at scale
 - [ ] Search API and user interface
 

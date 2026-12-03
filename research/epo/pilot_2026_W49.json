@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-03",
+  "source": "EPRTBJV2026000049001001.zip",
+  "delivery": "2026/049",
+  "download_url": "https://publication-bdds.apps.epo.org/bdds/bdds-bff-service/prod/api/public/products/32/delivery/3635/item/10691/download",
+  "download_seconds": 697,
+  "download_reported_mib": 9061,
+  "download_reported_mib_per_second": 12.9,
+  "archive_sha256": "generated locally; value not supplied",
+  "pilot_job": 3676635,
+  "pilot_parse_seconds": 0.2,
+  "documents": {
+    "EPNWA1": 100
+  },
+  "errors": {},
+  "bibliographic_only": {
+    "EPNWA1": 93
+  },
+  "with_claims": {
+    "EPNWA1": 7
+  },
+  "claim_languages": {
+    "en": 7
+  },
+  "with_search_report": {
+    "EPNWA1": 4
+  },
+  "citation_types": {
+    "patent": 27,
+    "npl": 2
+  },
+  "citation_categories": {
+    "A": 18,
+    "Y": 5,
+    "X": 2,
+    "A,X,Y": 2,
+    "X,Y": 1,
+    "T": 1
+  },
+  "allas_roundtrip_sha256_match": true,
+  "limitations": "Sequential first 100 A1 records, not representative. Outer ZIP listing succeeded; full archive integrity not yet tested."
+}
