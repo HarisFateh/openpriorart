@@ -2,13 +2,24 @@
 
 **Open, reproducible patent prior-art search, built on free European Patent Office data.**
 
-> Status: early development (v0.1.0.dev0). The data layer works; retrieval and the
-> benchmark are next. Interfaces may change.
+> Status: early development (v0.1.0.dev0). EPO ingestion and exploratory retrieval benchmarks are operational; production search is still under development. Interfaces may change.
 
 Commercial AI prior-art tools are closed and quote-priced, and none publishes
 reproducible accuracy figures. OpenPriorArt aims to give inventors, small companies,
 universities and researchers a free, transparent alternative, and to give the research
 community a public benchmark built from examiner search reports.
+
+## Research progress
+
+[**Research dashboard — figures, results and milestones**](research/dapfam/PROGRESS.md)
+
+![Measured DAPFAM ranking results](research/dapfam/figures/ndcg.svg)
+
+Our first exploratory benchmark covers 45,336 patent families and 1,247 queries.
+PaECTER achieves nDCG@100 of 0.3218 and Recall@100 of 38.79%; the three-model
+candidate union covers 46.13% of judged positives (up to 300 candidates).
+Equal-weight fusion did not beat PaECTER. These measurements use a custom protocol,
+not a directly comparable commercial or official benchmark.
 
 ## What it does today
 
