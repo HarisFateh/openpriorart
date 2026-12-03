@@ -1,0 +1,86 @@
+{
+  "job": 3694483,
+  "vectors": 770249,
+  "threads": 4,
+  "sample_norm_check": "passed",
+  "query_precision": "float32",
+  "queries": [
+    {
+      "topic": "intersection coordination",
+      "encoding_seconds": 16.084384948946536,
+      "search_seconds": 0.15783597715198994,
+      "ids": [
+        "AU2017335995A1",
+        "US8639437B2",
+        "AU2014100563A4",
+        "AU2021334408B2",
+        "AU2021334408A1"
+      ],
+      "scores": [
+        0.9600484371185303,
+        0.9508140683174133,
+        0.9485814571380615,
+        0.948256254196167,
+        0.948256254196167
+      ]
+    },
+    {
+      "topic": "solid state lithium battery",
+      "encoding_seconds": 0.10807572398334742,
+      "search_seconds": 0.11140826204791665,
+      "ids": [
+        "AU2021105658A4",
+        "AU2007338533B2",
+        "US2013084507A1",
+        "US2013084505A1",
+        "AU2020338256B2"
+      ],
+      "scores": [
+        0.9335455894470215,
+        0.932343602180481,
+        0.9290229082107544,
+        0.9282805919647217,
+        0.9277076721191406
+      ]
+    },
+    {
+      "topic": "drone RF navigation",
+      "encoding_seconds": 0.11237245984375477,
+      "search_seconds": 0.1360044414177537,
+      "ids": [
+        "AU2020382698B2",
+        "AU2020382698A1",
+        "AU2018388887B2",
+        "AU2018388887A1",
+        "AU2021202509B2"
+      ],
+      "scores": [
+        0.9384113550186157,
+        0.9384113550186157,
+        0.9373952746391296,
+        0.9373952746391296,
+        0.936861515045166
+      ]
+    },
+    {
+      "topic": "MPC traffic control",
+      "encoding_seconds": 0.12470210995525122,
+      "search_seconds": 0.12992441095411777,
+      "ids": [
+        "AU2018274987A1",
+        "AU2019217434A1",
+        "AU2017335995A1",
+        "AU2020268854A1",
+        "AU2017382174A1"
+      ],
+      "scores": [
+        0.9523723125457764,
+        0.9489023089408875,
+        0.9487980008125305,
+        0.9486664533615112,
+        0.9483935832977295
+      ]
+    }
+  ],
+  "limitations": "Four qualitative queries, no relevance judgments. 17 AU and 3 US publication hits, repeated application/grant pairs, partial feature matches. First-use overhead unexplained."
+}

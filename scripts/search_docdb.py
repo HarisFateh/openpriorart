@@ -16,6 +16,7 @@ def main():
     p.add_argument("--index", type=Path, required=True)
     p.add_argument("--query", action="append", required=True)
     p.add_argument("--top-k", type=int, default=10)
+    p.add_argument("--data-root", type=Path, help="Enable DOCDB family grouping using source metadata")
     p.add_argument("--threads", type=int, default=4)
     a = p.parse_args()
     if not 1 <= a.top_k <= 100 or a.threads < 1:
@@ -33,13 +34,30 @@ def main():
     sample = ix.reconstruct_batch(rng.choice(ix.ntotal, min(1024, ix.ntotal), replace=False).astype("int64"))
     if not np.isfinite(sample).all() or not np.allclose(np.linalg.norm(sample, axis=1), 1, atol=1e-4):
         raise ValueError("Invalid sampled vectors")
+    families = {}
+    if a.data_root:
+        for part in m["parts"]:
+            name = part["partition"]
+            source = a.data_root / name
+            manifest = json.loads((source / "manifest.json").read_text())
+            if manifest["sha256"] != part["archive_sha256"]:
+                raise ValueError("Source archive mismatch")
+            meta = pd.read_parquet(source / "publications.parquet",
+                                   columns=["record_id", "family_id"])
+            wanted = set(df.loc[df.partition == name, "record_id"])
+            subset = meta[meta.record_id.isin(wanted)]
+            if subset.record_id.duplicated().any() or set(subset.record_id) != wanted:
+                raise ValueError("Incomplete or ambiguous source mapping")
+            families.update(zip(subset.record_id, subset.family_id))
     tok, model = load("cpu")
+    encode(["Patent retrieval warm-up"], tok, model, "cpu", 1)
+    ix.search(sample[:1], 10)
     results = []
     for query in a.query:
         t = time.perf_counter()
         q = encode([query], tok, model, "cpu", 1)
         encoded = time.perf_counter()
-        scores, ids = ix.search(q, min(ix.ntotal, max(100, a.top_k)))
+        scores, ids = ix.search(q, min(ix.ntotal, max(1000, a.top_k)))
         searched = time.perf_counter()
         rows = []
         seen = set()
@@ -47,17 +65,21 @@ def main():
             if idx < 0:
                 continue
             r = df.iloc[int(idx)]
-            if r.publication_id in seen:
+            family = families.get(r.record_id)
+            family = str(family) if pd.notna(family) and str(family).strip() not in ("", "0") else None
+            key = ("family", family) if family else ("publication", r.publication_id)
+            if key in seen:
                 continue
-            seen.add(r.publication_id)
+            seen.add(key)
             rows.append({"publication_id": r.publication_id, "record_id": r.record_id,
-                         "partition": r.partition, "score": float(score), "abstract": r.text[:600]})
+                         "partition": r.partition, "family_id": family, "score": float(score), "abstract": r.text[:600]})
             if len(rows) == a.top_k:
                 break
         results.append({"query": query, "encoding_seconds": encoded-t,
                         "search_seconds": searched-encoded, "hits": rows})
     print(json.dumps({"vectors": ix.ntotal, "sample_norm_check": "passed",
-                      "query_precision": "float32", "results": results,
+                      "query_precision": "float32", "family_grouping": bool(a.data_root),
+                      "candidate_depth": min(ix.ntotal, max(1000, a.top_k)), "results": results,
                       "note": "Qualitative search only; no legal or relevance assessment."}, indent=2))
 
 
