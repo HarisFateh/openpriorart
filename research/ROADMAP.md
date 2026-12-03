@@ -33,3 +33,5 @@ DOCDB collision diagnosed: AT13317U8 has distinct DOCDB IDs and publication date
 LUMI synthetic BERT inference passed in jobs 24240498 and 24246676 (4490.84 and 4410.93 sequences/s; different warmup counts). [Measured report](infrastructure/lumi_transformer_smoke.json). No real patent inference or training measured.
 
 LUMI large synthetic Transformer scaling: 15/15 finite-output configurations passed, job 24246750. BF16 batch 128 reached 256.23 sequences/s vs FP32 85.46; batch 64 BF16 252.67 sequences/s. [Results](infrastructure/lumi_scaling.json) and [figure](infrastructure/lumi_scaling.svg). No retrieval-quality or real-data throughput measurement.
+
+DOCDB schema v2 international archive 001_A completed, job 3691525: 2,223,256 source records, 2,223,253 distinct publication IDs, 3 repeated occurrences preserved, 2,440,559 text rows, 715,794 citation rows in 1003.57 s. [Measured report](epo/docdb_international_v2.json). Independent relational validation and v2 backup pending; smaller v2 manifests not yet reported.
