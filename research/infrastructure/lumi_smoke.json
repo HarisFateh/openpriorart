@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03",
+  "experiment": "INFRA-002",
+  "job": 24240438,
+  "architecture": "x86_64",
+  "allocation": {
+    "cpu_core_hours": 100000,
+    "gpu_hours": 1000,
+    "storage_tb_hours": 20000,
+    "scratch_soft_tib": 50,
+    "flash_soft_tib": 2
+  },
+  "container": "lumi-multitorch-full-u24r64f21m43t29-20260124_092648.sif",
+  "bindings": "1.0.1",
+  "torch": "2.9.1+rocm6.4",
+  "hip": "6.4.43484-123eb5128",
+  "cuda": null,
+  "devices": 1,
+  "device_name": "AMD Instinct MI250X",
+  "synthetic_matmul": "passed",
+  "libraries": {
+    "transformers": "4.57.3",
+    "accelerate": "1.12.0",
+    "datasets": "4.5.0",
+    "deepspeed": "0.18.3+lumi.aif.dsops",
+    "numpy": "2.2.6",
+    "pandas": "3.0.0",
+    "peft": "0.18.1",
+    "pyarrow": "23.0.0",
+    "trl": "0.27.1"
+  },
+  "notes": "Synthetic computation only. No patent corpus transferred. FAISS and sentence-transformers not shown in package listing. No measured throughput or distributed training."
+}

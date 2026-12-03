@@ -6,13 +6,13 @@
 - EP week 49: 6,697 publication records; 4,987 searchable with English abstract or claims.
 - Three document-view indexes and persistent HTTP search verified on Roihu.
 - Allas database/index backups verified. Controlled warm-query benchmark passed: multi-view median server latency 71.36 ms on the small EP corpus.
-- LUMI access reported by project owner; allocation and software environment not yet verified.
+- LUMI allocation verified (100,000 CPU core-hours, 1,000 GPU-hours, 20,000 storage TB-hours); AMD ROCm synthetic accelerator test passed. [Infrastructure report](infrastructure/lumi_smoke.json).
 
 ## Next steps
 
 1. Claim passage index built on Roihu (64,471 vectors). Test evidence retrieval and compare against document-level search without overwriting existing indexes.
 2. Historical EP and worldwide DOCDB ingestion: obtain authoritative delivery manifests, schema samples and access terms; sequential staging, checksums and restartable processing.
-3. LUMI portability: verify project allocation, use ROCm-compatible PyTorch, run small synthetic numerical smoke test. Verify data eligibility before transfer (especially personal data).
+3. LUMI portability: allocation and synthetic GPU test verified. Next: synthetic transformer inference and distributed training smoke tests. Verify data eligibility before transfer (especially personal data).
 4. Research: passage retrieval on benchmark, patent-specific supervised ranking with temporal/family separation, multilingual evaluation, graph retrieval. Keep a held-out evaluation independent of tuning.
 5. Product: private research UI and evidence comparison; commercial hosting must use resources permitted for that purpose.
 
