@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 REPO = Path(__file__).resolve().parents[1]
-NAME = re.compile(r"EPRTBJV(\d{4})0000(\d{3})001001\.zip")
+NAME = re.compile(r"EPRTBJV(\d{4})000(\d{3})001001\.zip")
 ENDPOINT = re.compile(r"/bdds/bdds-bff-service/prod/api/public/products/32/delivery/\d+/item/\d+/download")
 
 

@@ -38,4 +38,10 @@ Slurm 3679846: 60 measured sequential requests after four warm-ups; four allocat
 
 ![Warm query latency](figures/http-latency.svg)
 
-Next: prioritize claim passage retrieval and worldwide corpus acquisition. The server is not a public deployment. No family-level deduplication. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.
+## EXP-008: Claim passage index
+
+Slurm 3680245: 63,125 English claims from 4,661 publications, 64,471 passage vectors in 425.74 seconds; peak allocated GPU memory 2.01 GiB. Token window 510 with 64 overlap. [Measured report](claim_passages_W49.json).
+
+![Claim passage indexing](figures/claim-passages.svg)
+
+Next: test evidence retrieval and worldwide corpus acquisition. Acquisition job 3681012 failed before processing because the filename regex expected one extra zero; corrected in this revision with regression tests added (not yet run on Roihu). The server is not a public deployment. No family-level deduplication. Respect EPO product terms and CSC research-use/data protection requirements before retaining or redistributing datasets.

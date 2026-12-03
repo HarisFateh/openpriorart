@@ -1,0 +1,20 @@
+{
+  "experiment": "EXP-008",
+  "job": 3680245,
+  "model": "mpi-inno-comp/paecter",
+  "revision": "8fee86cd06a47589b0e57428c48d03261fdcc0cc",
+  "language": "en",
+  "source": "2026-W49",
+  "source_sha256": "663d9bea928db57813a0090c211b05b229eae376d6243db43359327067b8bcd8",
+  "claims": 63125,
+  "publications": 4661,
+  "passages": 64471,
+  "dimensions": 1024,
+  "max_length": 512,
+  "token_window": 510,
+  "overlap": 64,
+  "pilot": false,
+  "seconds": 425.73584098694846,
+  "peak_gpu_memory_gib": 2.0113487243652344,
+  "notes": "Token windows decoded then re-tokenized by the encoder; offsets refer to original claim tokens. Exact cosine search; no relevance evaluation."
+}
