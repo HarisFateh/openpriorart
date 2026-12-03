@@ -2,7 +2,7 @@
 
 **Measured results — 2–3 December 2026**
 
-45,336 patent families · 1,247 queries · 93,166 embeddings · seven retrieval configurations.
+45,336 patent families · 1,247 queries · 186,332 embeddings across four model/text configurations.
 
 ## Retrieval quality
 
@@ -40,11 +40,27 @@ PaECTER at depth 500 covers 61.92% with 500 candidates versus 55.46% for the thr
 
 PaECTER remains strongest on overall nDCG@100 (0.311509); cross-encoder alone 0.215315; combined RRF 0.299632. Combined OUT Recall@100 rises from 0.080742 to 0.137449, but this small exploratory sample does not establish significance. Do not compare pilot averages directly to full-corpus query averages. [Pilot results](reranking_pilot.csv) · [Compute and protocol](reranking_pilot.json).
 
+## Multi-representation retrieval (EXP-007)
+
+Full 1,247-query benchmark, Slurm job 3673919. All three PaECTER views fused with equal-weight RRF achieve nDCG@100 **0.346124** (+7.57% relative) and Recall@100 **0.420923** (+8.52% relative) versus the original abstract baseline. Claims alone achieve the best Hit@10 (78.83%). The three-view union covers 48.05% of judged relevant patents at depth 100 per source.
+
+![Text-view ranking comparison](figures/text-views.svg)
+
+| Representation | Hit@3 | Hit@10 | Recall@100 | nDCG@100 |
+|---|---:|---:|---:|---:|
+| Title + abstract | 57.42% | 74.82% | 38.79% | 0.3218 |
+| Title + claims | 57.02% | 78.83% | 39.97% | 0.3292 |
+| Title + abstract + claims | 58.54% | 77.71% | 41.56% | 0.3429 |
+| Abstract + claims RRF | 58.46% | 77.87% | 41.75% | 0.3430 |
+| All views RRF | 58.94% | 77.63% | 42.09% | 0.3461 |
+
+[Full aggregate results](text_views_results.csv) · [GPU metadata](text_views_compute.json). Each document representation is truncated to 512 tokens; this is not passage retrieval. All results remain exploratory on the previously inspected benchmark.
+
 ## Computational performance
 
 ![Encoding throughput](figures/throughput.svg)
 
-Corpus encoding: PaECTER 251.06 s; BGE-M3 281.34 s. Peak allocated GPU memory: 2.07 and 2.90 GiB respectively.
+Corpus encoding: PaECTER abstract 251.06 s; BGE-M3 abstract 281.34 s; PaECTER claims 424.70 s; PaECTER abstract + claims 423.50 s. Peak allocated GPU memory: 2.07–2.90 GiB.
 
 ## Multilingual smoke test
 
@@ -62,8 +78,11 @@ All eight translations returned the intended synthetic document at rank one. Thi
 - [x] Cross-encoder pilot (negative overall result)
 - [ ] Patent-specific reranking evaluation
 - [ ] Independent held-out evaluation
-- [ ] Claim and passage retrieval
+- [x] Truncated claim and multi-view retrieval
+- [ ] Claim passage retrieval
 - [ ] Temporal examiner-citation benchmark
+- [x] Authenticated EPO OPS connectivity smoke test (HTTP 200 for authentication and bibliography)
+- [ ] Reusable OPS client and bulk ingestion at scale
 - [ ] Search API and user interface
 
 [Methodology and limitations](README.md) · [Raw aggregate metrics](comparison.csv) · [Compute measurements](compute.csv)

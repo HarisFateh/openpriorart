@@ -1,0 +1,54 @@
+{
+  "union_coverage": 0.4805169834503393,
+  "evaluation_job": 3673919,
+  "metadata": {
+    "title_claims": {
+      "model": "mpi-inno-comp/paecter",
+      "revision": "8fee86cd06a47589b0e57428c48d03261fdcc0cc",
+      "pooling": "mean",
+      "batch_size": 32,
+      "max_length": 512,
+      "pilot": false,
+      "precision": "float32",
+      "text_view": "title_claims",
+      "torch_version": "2.13.0+cu130",
+      "corpus": {
+        "documents": 45336,
+        "dimensions": 1024,
+        "seconds": 424.70182626508176,
+        "documents_per_second": 106.74783388311378
+      },
+      "queries": {
+        "documents": 1247,
+        "dimensions": 1024,
+        "seconds": 11.876646179938689,
+        "documents_per_second": 104.99597117798767
+      },
+      "peak_gpu_memory_gib": 2.0740928649902344
+    },
+    "title_abstract_claims": {
+      "model": "mpi-inno-comp/paecter",
+      "revision": "8fee86cd06a47589b0e57428c48d03261fdcc0cc",
+      "pooling": "mean",
+      "batch_size": 32,
+      "max_length": 512,
+      "pilot": false,
+      "precision": "float32",
+      "text_view": "title_abstract_claims",
+      "torch_version": "2.13.0+cu130",
+      "corpus": {
+        "documents": 45336,
+        "dimensions": 1024,
+        "seconds": 423.4966855230741,
+        "documents_per_second": 107.05160524220886
+      },
+      "queries": {
+        "documents": 1247,
+        "dimensions": 1024,
+        "seconds": 11.73331972793676,
+        "documents_per_second": 106.27853232627099
+      },
+      "peak_gpu_memory_gib": 2.0740928649902344
+    }
+  }
+}

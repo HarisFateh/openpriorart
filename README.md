@@ -4,8 +4,7 @@
 
 > Status: early development (v0.1.0.dev0). EPO ingestion and exploratory retrieval benchmarks are operational; production search is still under development. Interfaces may change.
 
-Commercial AI prior-art tools are closed and quote-priced, and none publishes
-reproducible accuracy figures. OpenPriorArt aims to give inventors, small companies,
+Many commercial AI prior-art tools are proprietary. OpenPriorArt aims to give inventors, small companies,
 universities and researchers a free, transparent alternative, and to give the research
 community a public benchmark built from examiner search reports.
 
@@ -13,12 +12,14 @@ community a public benchmark built from examiner search reports.
 
 [**Research dashboard — figures, results and milestones**](research/dapfam/PROGRESS.md)
 
-![Measured DAPFAM ranking results](research/dapfam/figures/ndcg.svg)
+![Measured DAPFAM text-view results](research/dapfam/figures/text-views.svg)
 
 Our first exploratory benchmark covers 45,336 patent families and 1,247 queries.
-PaECTER achieves nDCG@100 of 0.3218 and Recall@100 of 38.79%; the three-model
-candidate union covers 46.13% of judged positives (up to 300 candidates).
-Equal-weight fusion did not beat PaECTER. These measurements use a custom protocol,
+Three-view PaECTER fusion achieves nDCG@100 of 0.3461 and Recall@100 of 42.09%,
+up from 0.3218 and 38.79% for the original abstract baseline. Deep three-model
+candidate generation covers 75.17% of judged positives (up to 3,000 candidates,
+not top-100 recall). Generic model fusion and cross-encoder reranking did not
+improve overall ranking in the tested configurations. These measurements use a custom protocol,
 not a directly comparable commercial or official benchmark.
 
 ## What it does today
@@ -30,6 +31,9 @@ not a directly comparable commercial or official benchmark.
   abstract, description, and the **EPO search report**, with each cited document's
   category (X / Y / A …), the claims it applies to and the cited passages.
 * Writes JSON Lines plus a data-quality report for every week processed.
+
+* Authenticated EPO OPS v3.2 connectivity verified in a standalone smoke test.
+  Reusable API integration and bulk acquisition remain under development.
 
 ## Planned
 
