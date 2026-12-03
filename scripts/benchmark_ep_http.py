@@ -5,6 +5,7 @@ import random
 import re
 import statistics
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -16,17 +17,36 @@ QUERIES = [
 MODES = ["abstract", "claims", "combined", "multi"]
 
 
+def wait_ready(url, timeout):
+    deadline = time.monotonic() + timeout
+    last_error = None
+    while time.monotonic() < deadline:
+        try:
+            with urllib.request.urlopen(url + "/health", timeout=2) as r:
+                health = json.load(r)
+            if health.get("status") == "ready":
+                return health
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            last_error = exc
+        time.sleep(1)
+    raise RuntimeError(f"Server not ready after {timeout}s; inspect epo-server.log") from last_error
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--repeats", type=int, default=5)
+    p.add_argument("--ready-timeout", type=int, default=120)
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     if args.repeats < 1:
         p.error("repeats must be positive")
     url = f"http://127.0.0.1:{args.port}"
-    with urllib.request.urlopen(url + "/health", timeout=10) as r:
-        health = json.load(r)
+    if args.ready_timeout < 1:
+        p.error("ready-timeout must be positive")
+    print("Checking server readiness...", flush=True)
+    health = wait_ready(url, args.ready_timeout)
+    print("Server ready; starting warm-up.", flush=True)
     with urllib.request.urlopen(url + "/", timeout=10) as r:
         token = re.search(r"'X-OPA-Token':'([^']+)'", r.read().decode()).group(1)
 
